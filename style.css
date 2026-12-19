@@ -186,6 +186,7 @@ a:active {
 
 .paper-title {
   font-style: italic;
+  font-weight: 400;
   font-size: 1.05rem;
   display: block;
   margin-bottom: 0.3rem;
@@ -237,6 +238,34 @@ a:active {
 .pdf-block-link {
   margin-top: 0.6rem;
   display: inline-block;
+}
+
+/* ── CV text ─────────────────────────────────────────── */
+
+.cv-entry {
+  margin-bottom: 1.5rem;
+}
+
+.cv-entry h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.cv-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.cv-text ul {
+  font-size: 0.93rem;
+  max-width: 60ch;
+  padding-left: 1.1rem;
+}
+
+.cv-text strong {
+  font-weight: 500;
 }
 
 /* ── Misc sections ───────────────────────────────────── */

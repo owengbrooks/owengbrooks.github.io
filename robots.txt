@@ -1,0 +1,11 @@
+# All crawlers are welcome, including AI crawlers.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://owengbrooks.github.io/sitemap.xml
