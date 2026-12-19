@@ -13,6 +13,7 @@
   <meta property="og:description" content="CV and résumé of Owen Brooks, economics undergraduate at the University of Oregon: education, research and professional experience, presentations, and skills.">
   <meta property="og:url" content="https://owengbrooks.github.io/cv.html">
   <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
 </head>
 <body>
 <div class="page">
@@ -24,23 +25,19 @@
       <a href="index.html">About</a>
       <a href="research.html">Research</a>
       <a href="cv.html" class="active">CV</a>
-      <a href="misc.html">Misc</a>
     </nav>
-    <p class="sidebar-footer">owengbrooks.github.io</p>
+    <div class="sidebar-links">
+      <a href="mailto:obrooks@uoregon.edu">Email</a>
+      <a href="https://linkedin.com/in/owen-brooks1">LinkedIn</a>
+      <a href="https://github.com/owengbrooks">GitHub</a>
+    </div>
   </aside>
 
   <main class="content">
 
-    <div class="pdf-block">
-      <span class="pdf-block-label">R&eacute;sum&eacute;</span>
-      <embed src="owenbrooks_resume.pdf" type="application/pdf">
-      <a class="btn pdf-block-link" href="owenbrooks_resume.pdf">Download PDF</a>
-    </div>
-
-    <div class="pdf-block">
-      <span class="pdf-block-label">Curriculum Vitae</span>
-      <embed src="owenbrooks_CV.pdf" type="application/pdf">
-      <a class="btn pdf-block-link" href="owenbrooks_CV.pdf">Download PDF</a>
+    <div class="pdf-links">
+      <a class="btn" href="owenbrooks_CV.pdf">Curriculum Vitae (PDF)</a>
+      <a class="btn" href="owenbrooks_resume.pdf">R&eacute;sum&eacute; (PDF)</a>
     </div>
 
     <section class="cv-text" aria-label="Curriculum vitae, text version">
@@ -53,7 +50,6 @@
         <ul>
           <li>GPA: 4.0/4.0 (Unweighted), 4.2/4.3 (Internal UO Scale)</li>
           <li>Honors: Dean's List, All Terms (Fall 2024 – Present)</li>
-          <li>Relevant Coursework: Econometrics I &amp; II (ECON 320, 421), Intermediate Microeconomic Theory, Intermediate Macroeconomic Theory, Globalization (ECON 482), Calculus II–III (MATH 252–253), Linear Algebra, Multivariable Calculus, Differential Equations (MATH 256), Introduction to Proofs, International Economic Issues</li>
         </ul>
       </article>
 
@@ -72,12 +68,13 @@
       <h2>Publications: Working Papers</h2>
 
       <ul>
-        <li>Brooks, O. “The McKinley Tariff of 1890: Input-Output Amplification and Sectoral Reallocation.” Working Paper, University of Oregon, 2025. <em>(Writing sample available upon request.)</em></li>
+        <li>Brooks, O. “The McKinley Tariff of 1890: Revenue and Protection.” Working Paper, University of Oregon, 2026. <em>(Writing sample available upon request.)</em></li>
       </ul>
 
       <h2>Presentations</h2>
 
       <ul>
+        <li>“The McKinley Tariff of 1890: Revenue and Protection.” Trade Reading Group, University of Oregon, Eugene, OR. December 2026.</li>
         <li>“The McKinley Tariff of 1890: Input-Output Amplification and Sectoral Reallocation.” Graduate Trade Reading Group, Department of Economics, University of Oregon, Eugene, OR. 2025–2026.</li>
         <li>“Legal History of the Venezuela-Guyana Essequibo Border Dispute.” University of Oregon Spring Undergraduate Research Symposium, Eugene, OR. May 2025.</li>
       </ul>
@@ -116,7 +113,7 @@
         <ul>
           <li>Engineered OCR pipeline using AWS Textract with machine learning classification to extract and structure commodity-level trade data from 19th-century government publications, automating digitization of thousands of tariff-line records from scanned primary sources</li>
           <li>Constructed novel tariff-line level U.S. trade dataset from <em>Foreign Commerce and Navigation of the United States</em> (1880–1900), digitizing commodity-level bilateral flows not previously available in digital form</li>
-          <li>Calibrated Caliendo–Parro (2015) multi-sector Ricardian trade model to 21 sectors using 1890 U.S. Census of Manufacturing production data and newly digitized tariff schedules; estimated counterfactual aggregate welfare effects under a small open economy assumption</li>
+          <li>Calibrated Caliendo–Parro (2015) multi-sector Ricardian trade model to 20 sectors using 1890 U.S. Census of Manufacturing production data and newly digitized tariff schedules; estimated counterfactual aggregate welfare effects under a small open economy assumption</li>
           <li>Identified structural heterogeneity in the McKinley Tariff schedule — diverging sectoral rate changes masked by import-weighted aggregates — and traced input-output amplification to upstream sectors on the statutory free list</li>
           <li>Validated tariff wedge estimates via OLS regression; computed counterfactual price indices via hat algebra fixed-point iteration</li>
           <li>Supervised by Prof. Woan Foong Wong, Associate Professor of Economics</li>

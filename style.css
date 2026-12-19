@@ -7,11 +7,21 @@
 }
 
 :root {
-  --bg:    #faf9f7;
+  color-scheme: light;
+  --bg:    #ffffff;
   --text:  #1c1c1c;
-  --muted: #6e6e6e;
-  --rule:  #d8d5d0;
-  --press: #eceae6;
+  --muted: #6b6b6b;
+  --rule:  #dedede;
+  --press: #f2f2f2;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:    #161616;
+  --text:  #e6e6e6;
+  --muted: #a0a0a0;
+  --rule:  #3a3a3a;
+  --press: #262626;
 }
 
 html {
@@ -31,6 +41,8 @@ body {
 
 .page {
   display: flex;
+  max-width: 1130px;
+  margin: 0 auto;
   min-height: 100vh;
 }
 
@@ -98,24 +110,44 @@ nav a:active {
   transform: translateY(1px);
 }
 
+/* ── Light/dark switch ───────────────────────────────── */
+
+.theme-toggle {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--press);
+  color: var(--text);
+}
+
 /* ── Content ─────────────────────────────────────────── */
 
 .content {
   flex: 1;
   padding: 3.5rem 4rem 7rem;
-  max-width: 780px;
+  max-width: 920px;
 }
 
 /* ── Typography ──────────────────────────────────────── */
 
 h2 {
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   font-weight: 500;
-  font-style: italic;
-  color: var(--muted);
+  color: var(--text);
   margin-bottom: 1.25rem;
   margin-top: 3rem;
-  text-transform: none;
   letter-spacing: 0;
 }
 
@@ -142,6 +174,7 @@ a {
 }
 
 a:hover {
+  color: var(--text);
   text-decoration-color: var(--text);
 }
 
@@ -201,8 +234,8 @@ a:active {
 }
 
 .paper-abstract {
-  font-size: 0.93rem;
-  color: var(--muted);
+  font-size: 1rem;
+  color: var(--text);
   max-width: 60ch;
   line-height: 1.64;
   margin-bottom: 0.85rem;
@@ -214,30 +247,37 @@ a:active {
   flex-wrap: wrap;
 }
 
-/* ── PDF embeds ──────────────────────────────────────── */
+/* ── PDF links ───────────────────────────────────────── */
 
-.pdf-block {
-  margin-bottom: 4rem;
+.pdf-links {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
 }
 
-.pdf-block-label {
-  font-style: italic;
-  font-size: 0.9rem;
+/* ── Homepage ────────────────────────────────────────── */
+
+.timeline {
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  line-height: 1.45;
+}
+
+.timeline strong {
+  font-weight: 500;
+}
+
+.timeline .when {
+  font-size: 0.85rem;
   color: var(--muted);
-  display: block;
-  margin-bottom: 0.6rem;
-}
-
-.pdf-block embed {
-  display: block;
-  width: 100%;
-  height: 1000px;
-  border: 1px solid var(--rule);
-}
-
-.pdf-block-link {
-  margin-top: 0.6rem;
-  display: inline-block;
+  padding-top: 0.1rem;
 }
 
 /* ── CV text ─────────────────────────────────────────── */
@@ -302,11 +342,18 @@ a:active {
 
 /* ── Footer ──────────────────────────────────────────── */
 
-.sidebar-footer {
+.sidebar-links {
   margin-top: auto;
-  font-size: 0.75rem;
-  color: var(--rule);
   padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+}
+
+.sidebar-links a:not(:hover) {
+  color: var(--muted);
 }
 
 /* ── Mobile ──────────────────────────────────────────── */
@@ -350,7 +397,14 @@ a:active {
     max-width: 100%;
   }
 
-  .pdf-block embed {
-    height: 75vh;
+  .sidebar-links {
+    flex-direction: row;
+    gap: 1rem;
+    padding-top: 0.8rem;
+  }
+
+  .timeline li {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 }

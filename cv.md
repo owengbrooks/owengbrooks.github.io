@@ -4,9 +4,7 @@
 
 Canonical URL: <https://owengbrooks.github.io/cv.html>
 
-Résumé [Download PDF](https://owengbrooks.github.io/owenbrooks_resume.pdf)
-
-Curriculum Vitae [Download PDF](https://owengbrooks.github.io/owenbrooks_CV.pdf)
+[Curriculum Vitae (PDF)](https://owengbrooks.github.io/owenbrooks_CV.pdf) [Résumé (PDF)](https://owengbrooks.github.io/owenbrooks_resume.pdf)
 
 ## Education
 
@@ -16,7 +14,6 @@ Bachelor of Science in Economics · Eugene, OR · Expected June 2028
 
 - GPA: 4.0/4.0 (Unweighted), 4.2/4.3 (Internal UO Scale)
 - Honors: Dean's List, All Terms (Fall 2024 – Present)
-- Relevant Coursework: Econometrics I & II (ECON 320, 421), Intermediate Microeconomic Theory, Intermediate Macroeconomic Theory, Globalization (ECON 482), Calculus II–III (MATH 252–253), Linear Algebra, Multivariable Calculus, Differential Equations (MATH 256), Introduction to Proofs, International Economic Issues
 
 ### London School of Economics and Political Science
 
@@ -30,10 +27,11 @@ Quantitative international trade, global value chains, economic history, U.S. tr
 
 ## Publications: Working Papers
 
-- Brooks, O. “The McKinley Tariff of 1890: Input-Output Amplification and Sectoral Reallocation.” Working Paper, University of Oregon, 2025. *(Writing sample available upon request.)*
+- Brooks, O. “The McKinley Tariff of 1890: Revenue and Protection.” Working Paper, University of Oregon, 2026. *(Writing sample available upon request.)*
 
 ## Presentations
 
+- “The McKinley Tariff of 1890: Revenue and Protection.” Trade Reading Group, University of Oregon, Eugene, OR. December 2026.
 - “The McKinley Tariff of 1890: Input-Output Amplification and Sectoral Reallocation.” Graduate Trade Reading Group, Department of Economics, University of Oregon, Eugene, OR. 2025–2026.
 - “Legal History of the Venezuela-Guyana Essequibo Border Dispute.” University of Oregon Spring Undergraduate Research Symposium, Eugene, OR. May 2025.
 
@@ -66,7 +64,7 @@ Department of Economics, University of Oregon · Eugene, OR · June – Septembe
 
 - Engineered OCR pipeline using AWS Textract with machine learning classification to extract and structure commodity-level trade data from 19th-century government publications, automating digitization of thousands of tariff-line records from scanned primary sources
 - Constructed novel tariff-line level U.S. trade dataset from *Foreign Commerce and Navigation of the United States* (1880–1900), digitizing commodity-level bilateral flows not previously available in digital form
-- Calibrated Caliendo–Parro (2015) multi-sector Ricardian trade model to 21 sectors using 1890 U.S. Census of Manufacturing production data and newly digitized tariff schedules; estimated counterfactual aggregate welfare effects under a small open economy assumption
+- Calibrated Caliendo–Parro (2015) multi-sector Ricardian trade model to 20 sectors using 1890 U.S. Census of Manufacturing production data and newly digitized tariff schedules; estimated counterfactual aggregate welfare effects under a small open economy assumption
 - Identified structural heterogeneity in the McKinley Tariff schedule — diverging sectoral rate changes masked by import-weighted aggregates — and traced input-output amplification to upstream sectors on the statutory free list
 - Validated tariff wedge estimates via OLS regression; computed counterfactual price indices via hat algebra fixed-point iteration
 - Supervised by Prof. Woan Foong Wong, Associate Professor of Economics
