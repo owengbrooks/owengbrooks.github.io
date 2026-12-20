@@ -1,13 +1,190 @@
 ---
 import Base from '../layouts/Base.astro';
 import TariffSchedule from '../components/figures/TariffSchedule';
-import { home, pages, site } from '../data/site';
+import { home, pages, personDescription, site } from '../data/site';
 import { inline } from '../lib/inline';
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site.url}/#person`,
+  name: site.name,
+  url: `${site.url}/`,
+  jobTitle: 'Economics undergraduate',
+  description: personDescription,
+  email: site.email,
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: 'University of Oregon',
+    department: {
+      '@type': 'Organization',
+      name: site.address[0],
+    },
+  },
+  knowsAbout: [
+    'International trade',
+    'Economic history',
+    'Global value chains',
+    'Economic geography',
+    'Trade policy',
+    'Quantitative trade models',
+    'Structural trade models',
+  ],
+  sameAs: site.links
+    .filter((link) => link.href.startsWith('https://'))
+    .map((link) => link.href),
+};
 ---
-<Base page={pages.home} isHome>
+<Base page={pages.home} jsonLd={personJsonLd} isHome>
   <div class="wrap">
-    <h1>{site.name}</h1>
-    {home.bio.map((p) => <p set:html={inline(p)} />)}
-    <TariffSchedule client:visible variant="compact" />
+    <section class="hero">
+      <h1>{site.name}</h1>
+      <div class="bio">
+        {home.bio.map((p, i) => (
+          <p class={i === 0 ? 'lead' : undefined} set:html={inline(p)} />
+        ))}
+      </div>
+      <div class="hero-figure">
+        <TariffSchedule client:visible variant="compact" />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Experience</h2>
+      <ul class="experience">
+        {home.experience.map((item) => (
+          <li>
+            <span class="when num">{item.when}</span>
+            <div class="what">
+              <strong class="org">{item.org}</strong>
+              <span class="role">{item.role}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Contact</h2>
+      <div class="contact">
+        <p>{site.emailDisplay}</p>
+        <address>
+          {site.address.map((line) => (
+            <span>{line}</span>
+          ))}
+        </address>
+      </div>
+    </section>
   </div>
 </Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    align-items: start;
+    padding-block: clamp(1.5rem, 1rem + 2.5vw, 3.5rem) var(--section);
+  }
+
+  .hero h1 {
+    grid-column: 1 / -1;
+    font-family: var(--display);
+    font-size: var(--step-4);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  .bio {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .bio p {
+    max-width: 60ch;
+    font-size: var(--step-0);
+  }
+
+  .bio .lead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .hero-figure {
+    width: 100%;
+    max-width: 36rem;
+    min-width: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .hero {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 4rem;
+    }
+
+    .hero-figure {
+      max-width: none;
+    }
+  }
+
+  .experience li {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+    row-gap: 0.25rem;
+    align-items: baseline;
+    padding-block: 1rem;
+  }
+
+  .experience li:first-child {
+    padding-top: 0;
+  }
+
+  .experience li:last-child {
+    padding-bottom: 0;
+  }
+
+  .experience li + li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .when {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+  }
+
+  .what {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .org {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .role {
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 40rem) {
+    .experience li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .contact {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .contact address {
+    font-style: normal;
+  }
+
+  .contact address span {
+    display: block;
+  }
+</style>
