@@ -1,4 +1,5 @@
-.ts { container-type: inline-size; }
+/* Capped so the whole chart fits on a laptop screen. */
+.ts { container-type: inline-size; max-width: 44rem; }
 .ts-title { font: 500 var(--step-1) / 1.3 var(--display); }
 
 .ts-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; margin-block: 0.25rem 1rem; }
@@ -50,10 +51,11 @@
 .ts[data-show='same'] .ts-label,
 .ts[data-show='raised'] .ts-label[data-name$='sugar'],
 .ts[data-show='cut'] .ts-label:not([data-name$='sugar']) { opacity: 0; transition-delay: 0ms; }
-.ts-label[data-name='Tin plate'] { transform: translate(-50%, calc(-100% - 0.7rem)); }
-.ts-label[data-name='Dress goods'] { transform: translate(-50%, 0.75rem); }
-.ts-label[data-name='Cane sugar'] { transform: translate(calc(-100% + 0.75rem), calc(-100% - 1.3rem)); text-align: right; }
-.ts-label[data-name='Beet sugar'] { transform: translate(0.1rem, calc(-100% - 1.3rem)); text-align: left; }
+/* Offsets grow with the chart (cqi) because the circles do. */
+.ts-label[data-name='Tin plate'] { transform: translate(-50%, calc(-100% - 1.8cqi - 0.15rem)); }
+.ts-label[data-name='Dress goods'] { transform: translate(-50%, calc(1.9cqi + 0.15rem)); }
+.ts-label[data-name='Cane sugar'] { transform: translate(calc(-100% + 0.75rem), calc(-100% - 3.3cqi - 0.15rem)); text-align: right; }
+.ts-label[data-name='Beet sugar'] { transform: translate(0.1rem, calc(-100% - 3.3cqi - 0.15rem)); text-align: left; }
 
 .ts-tip {
   z-index: 1; display: grid; padding: 0.5rem 0.7rem;

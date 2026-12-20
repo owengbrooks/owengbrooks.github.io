@@ -73,10 +73,16 @@ import { pages } from '../data/site';
     }
 
     :global(.skip),
-    :global(.masthead),
+    :global(.masthead nav),
+    :global(.masthead .theme),
     :global(footer),
     .cv-downloads {
       display: none !important;
+    }
+
+    :global(.masthead) {
+      min-height: 0 !important;
+      padding: 0 0 4pt !important;
     }
 
     :global(.wrap) {
@@ -97,14 +103,14 @@ import { pages } from '../data/site';
       page-break-after: avoid;
     }
 
-    :global(.section) {
+    :global(main .wrap .section) {
       grid-template-columns: minmax(0, 1fr);
       row-gap: 6pt;
       padding-block: 10pt 12pt;
       border-top: 0.5pt solid black;
     }
 
-    :global(.section > h2) {
+    :global(main .wrap .section > h2) {
       position: static;
       white-space: nowrap;
       font-size: 11pt;
@@ -113,11 +119,11 @@ import { pages } from '../data/site';
       page-break-after: avoid;
     }
 
-    :global(.cv-entries) {
+    :global(main .wrap .cv-entries) {
       gap: 11pt;
     }
 
-    :global(.cv-entry-head) {
+    :global(main .wrap .cv-entry-head) {
       grid-template-columns: minmax(0, 1fr) auto;
       column-gap: 12pt;
       row-gap: 1pt;
@@ -127,12 +133,12 @@ import { pages } from '../data/site';
       page-break-after: avoid;
     }
 
-    :global(.cv-entry-head h3) {
+    :global(main .wrap .cv-entry-head h3) {
       font-size: 10.5pt;
       line-height: 1.3;
     }
 
-    :global(.cv-when) {
+    :global(main .wrap .cv-when) {
       grid-column: 2;
       grid-row: 1;
       justify-self: end;
@@ -141,12 +147,12 @@ import { pages } from '../data/site';
       white-space: nowrap;
     }
 
-    :global(.cv-org) {
+    :global(main .wrap .cv-org) {
       font-size: 9.5pt;
       line-height: 1.35;
     }
 
-    :global(.cv-bullets) {
+    :global(main .wrap .cv-bullets) {
       gap: 2.5pt;
       margin-top: 3pt;
       max-width: none;
@@ -154,26 +160,26 @@ import { pages } from '../data/site';
       line-height: 1.38;
     }
 
-    :global(.cv-items) {
+    :global(main .wrap .cv-items) {
       gap: 4pt;
       max-width: none;
       font-size: 10.5pt;
       line-height: 1.38;
     }
 
-    :global(.cv-text) {
+    :global(main .wrap .cv-text) {
       max-width: none;
       font-size: 10.5pt;
       line-height: 1.4;
     }
 
-    :global(.cv-bullets li),
-    :global(.cv-items li) {
+    :global(main .wrap .cv-bullets li),
+    :global(main .wrap .cv-items li) {
       break-inside: avoid;
       page-break-inside: avoid;
     }
 
-    :global(.cv-item-labeled) {
+    :global(main .wrap .cv-item-labeled) {
       grid-template-columns: 72pt minmax(0, 1fr);
       column-gap: 10pt;
     }
