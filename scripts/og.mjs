@@ -96,7 +96,7 @@ const gridLines = ticks
   ])
   .join('');
 
-const diagonal = `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(100)}" y2="${sy(100)}" stroke="${C.ink2}" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5"/>`;
+const diagonal = `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(100)}" y2="${sy(100)}" stroke="${C.ink2}" stroke-opacity="0.45" stroke-width="1.25"/>`;
 
 // Draw grey first, then coloured (largest first so smaller points stay visible on top).
 const same = rows.filter((d) => d.b === d.a).sort((p, q) => q.w - p.w);

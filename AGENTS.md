@@ -5,8 +5,8 @@ Owen Brooks's personal academic website: an economics undergraduate working on t
 
 ## Commands
 - Dev server: `npm run dev`
-- Check one area (builds the site, type-checks, then asserts): `node checks/check.mjs <schedule|aggregate|home|research|cv|text|social>`
-- Dependencies are already installed in a parent folder's `node_modules`. Never run `npm install`.
+- Type-check: `npm run check`. Build: `npm run build`. Run both before finishing.
+- Redraw the share image after changing the schedule data or colours: `npm run og`
 
 ## Design
 - Tokens and shared classes are in `src/styles/global.css` (`.wrap`, `.section`, `.button`, `.num`, `.visually-hidden`). Use the CSS variables for every colour, font and step of type. No new colours, no hex values in components.
@@ -27,4 +27,4 @@ Owen Brooks's personal academic website: an economics undergraduate working on t
 - You are one of several agents working at the same time. Change only the files your task names.
 - Do not commit, push, merge or switch branches.
 - Do not ask questions. Make the most reasonable choice and note it in your final message.
-- Run your task's check before you finish, and fix what it reports. If the sandbox stops the check from running, say so.
+- In a swarm worktree, dependencies come from the parent folder's `node_modules`; don't run `npm install`. Run your task's check before you finish, and fix what it reports.
