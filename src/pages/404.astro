@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const page = {
+  title: 'Page not found — Owen Brooks',
+  description: 'Page not found.',
+  path: '/404.html',
+};
+---
+<Base page={page} noindex>
+  <div class="wrap not-found">
+    <h1>Page not found</h1>
+    <ul class="links">
+      {site.nav.map((item) => (
+        <li><a href={item.href}>{item.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .not-found {
+    padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+    border-top: 1px solid var(--rule);
+  }
+  h1 {
+    font: 500 var(--step-3) / 1.15 var(--display);
+    margin-bottom: 1.5rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+</style>
