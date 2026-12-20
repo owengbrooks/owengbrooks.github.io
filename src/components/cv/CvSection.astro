@@ -1,0 +1,184 @@
+---
+import type { CvSection } from '../../data/cv';
+import { inline } from '../../lib/inline';
+
+interface Props {
+  section: CvSection;
+}
+
+const { section } = Astro.props;
+const sectionId = section.title
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
+
+const parseLabeled = (item: string) => {
+  const match = item.match(/^\*\*([^*]+)\*\*\s+([\s\S]+)$/);
+  return match ? { label: match[1], rest: match[2] } : null;
+};
+---
+
+<section class="section" id={sectionId}>
+  <h2>{section.title}</h2>
+  <div class="cv-body">
+    {section.text && <p class="cv-text" set:html={inline(section.text)} />}
+
+    {section.entries && (
+      <div class="cv-entries">
+        {section.entries.map((entry) => {
+          const orgParts = entry.org.split(' · ');
+          return (
+            <article class="cv-entry">
+              <div class="cv-entry-head">
+                <h3>{entry.title}</h3>
+                <p class="cv-when num">{entry.when}</p>
+                <p class="cv-org">
+                  {orgParts.map((part, i) => (
+                    <>
+                      {i > 0 && <span class="cv-dot" aria-hidden="true"> · </span>}
+                      <span>{part}</span>
+                    </>
+                  ))}
+                </p>
+              </div>
+              {entry.bullets && (
+                <ul class="cv-bullets">
+                  {entry.bullets.map((bullet) => (
+                    <li set:html={inline(bullet)} />
+                  ))}
+                </ul>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    )}
+
+    {section.items && (
+      <ul class="cv-items">
+        {section.items.map((item) => {
+          const labeled = parseLabeled(item);
+          return labeled ? (
+            <li class="cv-item-labeled">
+              <strong class="cv-item-label">{labeled.label}</strong>{' '}
+              <span class="cv-item-value" set:html={inline(labeled.rest)} />
+            </li>
+          ) : (
+            <li set:html={inline(item)} />
+          );
+        })}
+      </ul>
+    )}
+  </div>
+</section>
+
+<style>
+  .section > h2 {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+
+  .cv-text {
+    max-width: 72ch;
+  }
+
+  .cv-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .cv-entry-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    row-gap: 0.2rem;
+    align-items: baseline;
+  }
+
+  .cv-entry-head h3 {
+    grid-column: 1;
+    grid-row: 1;
+    font: 600 var(--step-0) / 1.35 var(--sans);
+    text-wrap: pretty;
+  }
+
+  .cv-when {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    text-align: right;
+    color: var(--ink-2);
+    font-size: var(--step--1);
+    white-space: nowrap;
+  }
+
+  .cv-org {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .cv-bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 0.65rem;
+    max-width: 72ch;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .cv-bullets li {
+    position: relative;
+    padding-left: 1.15em;
+  }
+
+  .cv-bullets li::before {
+    content: '\2013';
+    position: absolute;
+    left: 0;
+    color: var(--ink-2);
+  }
+
+  .cv-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 72ch;
+  }
+
+  .cv-item-labeled {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: baseline;
+  }
+
+  @media (max-width: 52rem) {
+    .section > h2 {
+      position: static;
+    }
+  }
+
+  @media (max-width: 38rem) {
+    .cv-entry-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cv-when {
+      grid-column: 1;
+      grid-row: 3;
+      justify-self: start;
+      text-align: left;
+      white-space: normal;
+    }
+
+    .cv-item-labeled {
+      display: block;
+    }
+  }
+</style>
