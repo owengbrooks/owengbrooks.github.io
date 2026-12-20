@@ -47,10 +47,10 @@
 .at th, .at td { padding: 0.35rem 0.75rem 0.35rem 0; text-align: right; font-weight: 400; }
 .at th:first-child { text-align: left; }
 
-/* Narrow: the line names move inside, above and below the right-hand end of their lines. */
+/* Narrow: the line names move inside, over the open space at the left. */
 @container (max-width: 38rem) {
   .at-frame { padding-right: 0.25rem; }
-  .at-name { left: auto; right: 0; }
+  .at-name { left: 0; }
   .at-name[data-series='dutiable'] { top: 10% !important; transform: translateY(-100%); }
-  .at-name[data-series='all'] { top: 76% !important; transform: none; }
+  .at-name[data-series='all'] { top: 57% !important; transform: none; }
 }
