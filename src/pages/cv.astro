@@ -1,7 +1,186 @@
 ---
 import Base from '../layouts/Base.astro';
+import CvSection from '../components/cv/CvSection.astro';
+import { cv, cvDownloads } from '../data/cv';
 import { pages } from '../data/site';
 ---
+
 <Base page={pages.cv}>
-  <div class="wrap"><h1>Curriculum Vitae</h1></div>
+  <div class="wrap">
+    <header class="cv-header">
+      <h1>Curriculum Vitae</h1>
+      <div class="cv-downloads">
+        {cvDownloads.map((item) => (
+          <a class="button" href={item.href}>{item.label}</a>
+        ))}
+      </div>
+    </header>
+    {cv.map((section) => <CvSection section={section} />)}
+  </div>
 </Base>
+
+<style>
+  .cv-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    padding-block: clamp(2rem, 1.25rem + 2.5vw, 3.5rem) clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  }
+
+  .cv-header h1 {
+    font: 500 var(--step-3) / 1.15 var(--display);
+  }
+
+  .cv-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 52rem) {
+    .cv-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @page {
+    margin: 0.75in;
+  }
+
+  @media print {
+    :global(:root) {
+      color-scheme: light;
+      --paper: white;
+      --ink: black;
+      --ink-2: black;
+      --rule: black;
+      --accent: black;
+      --step--1: 9.5pt;
+      --step-0: 10.5pt;
+      --step-1: 11.5pt;
+      --step-3: 18pt;
+    }
+
+    :global(html),
+    :global(body) {
+      background: white;
+      color: black;
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+
+    :global(.skip),
+    :global(.masthead),
+    :global(footer),
+    .cv-downloads {
+      display: none !important;
+    }
+
+    :global(.wrap) {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cv-header {
+      display: block;
+      padding: 0 0 10pt;
+    }
+
+    .cv-header h1 {
+      font-size: 18pt;
+      margin: 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    :global(.section) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 6pt;
+      padding-block: 10pt 12pt;
+      border-top: 0.5pt solid black;
+    }
+
+    :global(.section > h2) {
+      position: static;
+      white-space: nowrap;
+      font-size: 11pt;
+      line-height: 1.25;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    :global(.cv-entries) {
+      gap: 11pt;
+    }
+
+    :global(.cv-entry-head) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 12pt;
+      row-gap: 1pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    :global(.cv-entry-head h3) {
+      font-size: 10.5pt;
+      line-height: 1.3;
+    }
+
+    :global(.cv-when) {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+      text-align: right;
+      font-size: 9.5pt;
+      white-space: nowrap;
+    }
+
+    :global(.cv-org) {
+      font-size: 9.5pt;
+      line-height: 1.35;
+    }
+
+    :global(.cv-bullets) {
+      gap: 2.5pt;
+      margin-top: 3pt;
+      max-width: none;
+      font-size: 10pt;
+      line-height: 1.38;
+    }
+
+    :global(.cv-items) {
+      gap: 4pt;
+      max-width: none;
+      font-size: 10.5pt;
+      line-height: 1.38;
+    }
+
+    :global(.cv-text) {
+      max-width: none;
+      font-size: 10.5pt;
+      line-height: 1.4;
+    }
+
+    :global(.cv-bullets li),
+    :global(.cv-items li) {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    :global(.cv-item-labeled) {
+      grid-template-columns: 72pt minmax(0, 1fr);
+      column-gap: 10pt;
+    }
+
+    :global(a) {
+      color: black;
+      text-decoration: none;
+    }
+  }
+</style>
