@@ -1,0 +1,69 @@
+---
+interface PaperLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  paper: {
+    id: string;
+    title: string;
+    status: string;
+    abstract: string;
+    availability: string;
+    links: PaperLink[];
+  };
+}
+
+const { paper } = Astro.props;
+---
+<article class="paper" id={paper.id}>
+  <h3 class="title">{paper.title}</h3>
+  <p class="status num">{paper.status}</p>
+  <p class="abstract">{paper.abstract}</p>
+  <div class="actions">
+    {paper.links.map((link) => (
+      <a class="button" href={link.href}>{link.label}</a>
+    ))}
+    <p class="availability">{paper.availability}</p>
+  </div>
+  <slot />
+</article>
+
+<style>
+  .paper {
+    min-width: 0;
+  }
+
+  .title {
+    font: 500 var(--step-3) / 1.12 var(--display);
+    text-wrap: balance;
+    max-width: 18em;
+  }
+
+  .status {
+    margin-top: 0.75rem;
+    color: var(--ink-2);
+    font-size: var(--step--1);
+  }
+
+  .abstract {
+    margin-top: 1.5rem;
+    font-size: var(--step-0);
+    line-height: 1.65;
+    max-width: 64ch;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.75rem;
+  }
+
+  .availability {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+  }
+</style>

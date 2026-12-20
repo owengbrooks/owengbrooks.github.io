@@ -1,13 +1,93 @@
 ---
 import Base from '../layouts/Base.astro';
+import Paper from '../components/Paper.astro';
 import TariffSchedule from '../components/figures/TariffSchedule';
 import AggregateTariff from '../components/figures/AggregateTariff';
-import { pages } from '../data/site';
+import { pages, research, site } from '../data/site';
+
+const leadPaper = research.papers[0];
+const paperUrl = new URL(`${pages.research.path}#${leadPaper.id}`, site.url).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  '@id': paperUrl,
+  url: paperUrl,
+  name: leadPaper.title,
+  headline: leadPaper.title,
+  description:
+    'Working paper on revenue, protection and welfare under the McKinley Tariff, using digitized tariff-line-level U.S. trade data for 1889-90 and a multi-sector model with input-output links.',
+  author: {
+    '@type': 'Person',
+    '@id': `${site.url}/#person`,
+    name: site.name,
+    url: `${site.url}/`,
+  },
+  dateCreated: '2026',
+  creativeWorkStatus: 'In progress',
+  inLanguage: 'en',
+  about: [
+    'McKinley Tariff of 1890',
+    'International trade',
+    'Economic history',
+    'Tariff revenue',
+    'Input-output linkages',
+  ],
+};
 ---
-<Base page={pages.research}>
+<Base page={pages.research} jsonLd={jsonLd}>
+  <h1 class="visually-hidden">Research</h1>
   <div class="wrap">
-    <h1>Research</h1>
-    <AggregateTariff client:visible />
-    <TariffSchedule client:visible variant="full" />
+    <section class="section first">
+      <h2>Working Papers</h2>
+      <div class="papers">
+        {research.papers.map((paper) => (
+          <Paper paper={paper}>
+            {paper.id === 'mckinley-tariff' && (
+              <div class="figures">
+                <AggregateTariff client:visible />
+                <TariffSchedule client:visible variant="full" />
+              </div>
+            )}
+          </Paper>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Research Interests</h2>
+      <p class="interests">{research.interests}</p>
+    </section>
   </div>
 </Base>
+
+<style>
+  .first {
+    border-top: 0;
+    padding-top: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  }
+
+  .papers {
+    display: grid;
+    row-gap: var(--section);
+    min-width: 0;
+  }
+
+  .figures {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section);
+    margin-top: var(--section);
+    max-width: 52rem;
+    min-width: 0;
+  }
+
+  .figures :global(figure) {
+    width: 100%;
+    max-width: 52rem;
+  }
+
+  .interests {
+    max-width: 64ch;
+  }
+</style>
