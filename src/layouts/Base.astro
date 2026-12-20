@@ -36,6 +36,7 @@ const current = (href: string) => (href === page.path ? 'page' : undefined);
     <meta name="twitter:card" content="summary_large_image" />
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
     <script is:inline>
+      document.documentElement.classList.add('js');
       // Apply a saved theme before the page is drawn. No saved theme: follow the device.
       try {
         const saved = localStorage.getItem('theme');
