@@ -1,0 +1,102 @@
+@import '@fontsource-variable/besley';
+@import '@fontsource-variable/public-sans';
+
+/* Tokens. Every colour on the site comes from here. */
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#fcfdfc, #121715);
+  --ink: light-dark(#17211d, #e7ece9);
+  --ink-2: light-dark(#53615a, #9daba4);
+  --rule: light-dark(#d8dfdb, #2c3531);
+  --wash: light-dark(#eff3f1, #1b2320);
+  --accent: light-dark(#17603f, #7cc4a0);
+
+  /* Figures only: what the 1890 Act did to a rate. */
+  --raised: light-dark(#d23f3a, #ef6b64);
+  --cut: light-dark(#2a78d6, #5b9df0);
+  --same: light-dark(#a3a9a6, #6d7872);
+
+  --display: 'Besley Variable', 'Besley', Georgia, serif;
+  --sans: 'Public Sans Variable', 'Public Sans', system-ui, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.4rem, 1.2rem + 0.9vw, 1.75rem);
+  --step-3: clamp(1.9rem, 1.4rem + 2.2vw, 2.75rem);
+  --step-4: clamp(2.75rem, 1.8rem + 4.6vw, 5rem);
+
+  --page: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --margin-col: 13rem;
+  --section: clamp(3rem, 2rem + 4vw, 5.5rem);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, figure, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 2rem; }
+body {
+  font: 400 var(--step-0) / 1.6 var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+}
+h1, h2, h3 { font-weight: 500; line-height: 1.2; text-wrap: balance; }
+p { text-wrap: pretty; }
+strong { font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--accent); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+::selection { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+
+.wrap { max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* A section: heading in the left margin, content on the right, hairline above. */
+.section {
+  display: grid;
+  grid-template-columns: var(--margin-col) minmax(0, 1fr);
+  column-gap: 2.5rem;
+  padding-block: 1.5rem var(--section);
+  border-top: 1px solid var(--rule);
+}
+.section > h2 { font: 500 var(--step-0) / 1.4 var(--display); }
+@media (max-width: 52rem) {
+  .section { grid-template-columns: minmax(0, 1fr); row-gap: 1.25rem; }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font-size: var(--step--1);
+  font-weight: 550;
+  text-decoration: none;
+}
+.button:hover { background: var(--ink); color: var(--paper); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

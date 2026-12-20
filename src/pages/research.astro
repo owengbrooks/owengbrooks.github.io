@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import TariffSchedule from '../components/figures/TariffSchedule';
+import AggregateTariff from '../components/figures/AggregateTariff';
+import { pages } from '../data/site';
+---
+<Base page={pages.research}>
+  <div class="wrap">
+    <h1>Research</h1>
+    <AggregateTariff client:visible />
+    <TariffSchedule client:visible variant="full" />
+  </div>
+</Base>

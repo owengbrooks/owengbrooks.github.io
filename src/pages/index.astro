@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import TariffSchedule from '../components/figures/TariffSchedule';
+import { home, pages, site } from '../data/site';
+import { inline } from '../lib/inline';
+---
+<Base page={pages.home} isHome>
+  <div class="wrap">
+    <h1>{site.name}</h1>
+    {home.bio.map((p) => <p set:html={inline(p)} />)}
+    <TariffSchedule client:visible variant="compact" />
+  </div>
+</Base>
