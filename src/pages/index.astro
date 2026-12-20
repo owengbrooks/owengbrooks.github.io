@@ -123,7 +123,18 @@ const personJsonLd = {
       column-gap: 4rem;
     }
 
+    /* Name and bio share the left column, so the whole figure fits on the first screen. */
+    .hero {
+      grid-template-rows: auto 1fr;
+    }
+
+    .hero h1 {
+      grid-column: 1;
+      font-size: clamp(3.3rem, 5vw, 3.85rem);
+    }
+
     .hero-figure {
+      grid-area: 1 / 2 / 3 / 3;
       max-width: none;
     }
   }

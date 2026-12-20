@@ -1,10 +1,9 @@
 // Builds the site into a private folder and checks one area of it.
-// Usage: node checks/check.mjs <schedule|aggregate|home|research|cv|text|social|all>
+// Usage: node checks/check.mjs [schedule aggregate home research cv text social]   (none = all)
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const area = process.argv[2] ?? 'all';
 mkdirSync('.astro', { recursive: true });
 const out = mkdtempSync(join('.astro', 'check-'));
 const errors = [];
@@ -115,7 +114,7 @@ const checks = {
     ok((read('404.html').match(/<h1[\s>]/g) ?? []).length === 1, '404: one h1');
   },
 };
-const todo = area === 'all' ? Object.keys(checks) : [area];
+const todo = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(checks);
 for (const c of todo) checks[c]();
 rmSync(out, { recursive: true, force: true });
 if (errors.length) { console.error([...new Set(errors)].map((e) => `✗ ${e}`).join('\n')); process.exit(1); }
