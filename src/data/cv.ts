@@ -114,8 +114,8 @@ export const cv: CvSection[] = [
         org: 'University of Oregon Information Services, Customer Experience & AI · Eugene, OR',
         when: 'November 2026 – Present',
         bullets: [
-          'Prototype an AI chatbot that answers UO employee questions grounded in approved departmental data and declines out-of-scope queries, with an emphasis on responsible AI',
-          'Gather requirements from a client department and deliver a searchable knowledge repository, automated tests, and technical documentation',
+          'Built a retrieval-augmented generation (RAG) pipeline that indexes a large corpus of preapproved UO websites, combining token-based chunking, local embedding models, and reranking to ground a local LLM',
+          'Assist the AI Solutions Architect on machine learning projects, including an early-warning system for students at risk of failing a course and a tool that checks campus syllabi for AI vulnerabilities',
           'Selected through the Strategic Finance & Administration Accelerator; supervised by Jonathan Roig, AI Solutions Architect'
         ]
       }
