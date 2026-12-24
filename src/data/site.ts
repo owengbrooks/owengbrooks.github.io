@@ -59,7 +59,7 @@ export const home = {
     { when: 'Summer 2027', org: 'Federal Reserve Bank of New York', role: 'Incoming Summer Research Analyst, Research Group (International Studies)' },
     { when: 'Nov 2026 – Present', org: 'University of Oregon Information Services', role: 'AI Chatbot Development Intern' },
     { when: 'Aug – Oct 2026', org: 'Oregon Legislative Revenue Office', role: 'Economic Research Intern' },
-    { when: 'Jun – Aug 2026', org: 'London School of Economics', role: 'Summer School, Economics and Data Science' },
+    { when: 'Jun – Sep 2025', org: 'Center for Undergraduate Research and Engagement, University of Oregon', role: 'CURE Fellow. Competitive grant for independent economics research, supervised by Prof. Woan Foong Wong' },
   ],
 };
 
