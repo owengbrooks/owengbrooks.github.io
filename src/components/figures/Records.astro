@@ -1,0 +1,211 @@
+---
+import records from '../../data/records.json';
+
+const ratings = [5, 4.5, 4, 3.5, 3, 2];
+const dated = records.filter(([, , year]) => year);
+const first = 1940;
+const last = Math.max(...dated.map(([, , year]) => Number(year)));
+const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+const heights = years.map((y) => dated.filter(([, , year]) => year === y).length);
+const tallest = Math.max(...heights);
+const stars = (rating: number) => '★'.repeat(rating) + (rating % 1 ? '½' : '');
+const legend = ratings.map((rating) => ({ rating, count: records.filter((r) => r[3] === rating).length }));
+
+// One block per rating per year. Lines in the background colour then cut the blocks into records.
+const blocks = years.flatMap((year, column) => {
+  let from = 0;
+  return ratings.flatMap((rating) => {
+    const count = dated.filter((r) => r[2] === year && r[3] === rating).length;
+    from += count;
+    return count ? [{ rating, column, from: from - count, count }] : [];
+  });
+});
+const cuts = Array.from({ length: tallest }, (_, i) => i + 1);
+const decades = years.filter((y) => y % 10 === 0);
+
+// Shown until a record is picked.
+const start = dated.findLast((r) => r[3] === 5)!;
+---
+<figure class="rec" data-first={first} data-years={years.length} data-tallest={tallest}>
+  <div class="rec-head">
+    <div class="rec-pick" aria-live="polite">
+      <p class="rec-name">{start[1]}</p>
+      <p class="rec-artist">{start[0]}</p>
+      <p class="rec-facts num">{`${start[2]} · ${stars(Number(start[3]))}`}</p>
+    </div>
+    <div class="rec-legend num">
+      <p class="rec-row"><span>Rating</span><span>Records</span></p>
+      {legend.map(({ rating, count }) => (
+        <button class="rec-row" type="button" aria-pressed="false" data-rating={rating}>
+          <span><i></i><span aria-hidden="true">{stars(rating)}</span><span class="visually-hidden">{rating} stars</span></span>
+          <span>{count.toLocaleString('en-US')}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="rec-plot" tabindex="0" role="group" aria-label="Records by year of release. Left and right arrow keys change the year, up and down change the record.">
+    <svg class="rec-up" viewBox={`0 0 ${years.length * 12} ${tallest * 5}`} preserveAspectRatio="none" aria-hidden="true">
+      {blocks.map((b) => <rect data-rating={b.rating} x={b.column * 12 + 1} y={(tallest - b.from - b.count) * 5} width="10" height={b.count * 5} />)}
+      <clipPath id="rec-up"><path d={heights.map((n, i) => `M${i * 12} ${tallest * 5}v${-n * 5}h12v${n * 5}z`).join('')} /></clipPath>
+      <path class="rec-cuts" clip-path="url(#rec-up)" d={cuts.map((i) => `M0 ${(tallest - i) * 5 + 0.5}H${years.length * 12}`).join('')} />
+      <rect class="rec-mark" width="12" height="5" />
+    </svg>
+    <svg class="rec-across" viewBox={`0 0 ${tallest * 5} ${years.length * 12}`} preserveAspectRatio="none" aria-hidden="true">
+      {blocks.map((b) => <rect data-rating={b.rating} x={b.from * 5} y={b.column * 12 + 1} width={b.count * 5} height="10" />)}
+      <clipPath id="rec-across"><path d={heights.map((n, i) => `M0 ${i * 12}h${n * 5}v12h${-n * 5}z`).join('')} /></clipPath>
+      <path class="rec-cuts" clip-path="url(#rec-across)" d={cuts.map((i) => `M${i * 5 - 0.5} 0V${years.length * 12}`).join('')} />
+      <rect class="rec-mark" width="5" height="12" />
+    </svg>
+    {decades.map((y) => <span class="rec-tick num" style={`--at: ${((y - first + 0.5) / years.length) * 100}%`} aria-hidden="true">{y}</span>)}
+  </div>
+</figure>
+
+<style>
+  .rec { position: relative; }
+  .rec-name { font: 500 var(--step-3) / 1.15 var(--display); letter-spacing: -0.015em; }
+  .rec-name, .rec-artist {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere;
+  }
+  .rec-artist { -webkit-line-clamp: 1; line-clamp: 1; }
+  .rec-facts { color: var(--ink-2); font-size: var(--step--1); }
+
+  .rec-legend { width: 100%; max-width: 15rem; font-size: var(--step--1); }
+  .rec-row { display: grid; grid-template-columns: 1fr 4rem; width: 100%; text-align: right; color: var(--ink-2); }
+  .rec-row > :first-child { text-align: left; }
+  button.rec-row {
+    align-items: center; min-height: 1.75rem; padding: 0; border: 0; border-top: 1px solid var(--rule);
+    background: none; font: inherit; color: var(--ink); cursor: pointer;
+  }
+  button.rec-row:hover, button.rec-row[aria-pressed='true'] { background: var(--wash); }
+  i { display: inline-block; width: 1.25rem; height: 0.3rem; margin-right: 0.6rem; vertical-align: 0.2em; background: var(--tone); }
+
+  /* One hue, stronger with the rating; five stars take the text colour. */
+  [data-rating='5'] { --tone: var(--ink); }
+  [data-rating='4.5'] { --tone: var(--accent); }
+  [data-rating='4'] { --tone: color-mix(in oklab, var(--accent) 78%, var(--paper)); }
+  [data-rating='3.5'] { --tone: color-mix(in oklab, var(--accent) 58%, var(--paper)); }
+  [data-rating='3'] { --tone: color-mix(in oklab, var(--accent) 40%, var(--paper)); }
+  [data-rating='2'] { --tone: color-mix(in oklab, var(--accent) 24%, var(--paper)); }
+
+  .rec-plot { position: relative; cursor: crosshair; touch-action: pan-y; }
+  svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  svg [data-rating] { fill: var(--tone); transition: opacity 150ms; }
+  svg [data-dim] { opacity: 0.12; }
+  .rec-cuts { stroke: var(--paper); stroke-width: 1; fill: none; pointer-events: none; }
+  .rec-mark { fill: var(--raised); visibility: hidden; }
+  .rec-tick { position: absolute; font-size: 0.8125rem; color: var(--ink-2); pointer-events: none; }
+
+  /* Wide: years run across, and the text sits in the empty corner before 1990. */
+  .rec-across { display: none; }
+  .rec-plot { aspect-ratio: 1032 / 560; margin-bottom: 2.75rem; border-bottom: 1px solid var(--ink-2); }
+  .rec-tick { top: calc(100% + 0.35rem); left: var(--at); transform: translateX(-50%); }
+  .rec-head { position: absolute; z-index: 1; top: 0; left: 0; width: 50%; pointer-events: none; }
+  .rec-legend { pointer-events: auto; margin-top: 1.25rem; }
+  .rec-pick { min-height: 9.5rem; }
+
+  /* Narrow: years run down the page, and the picked record stays in view. */
+  @media (max-width: 68rem) {
+    .rec-up { display: none; }
+    .rec-across { display: block; }
+    .rec-head { display: contents; }
+    .rec-legend { margin-block: 1rem 1.25rem; }
+    .rec-pick {
+      position: sticky; top: 0; z-index: 1; min-height: 7.5rem; margin: 0.75rem 0 0; padding-block: 0.6rem;
+      background: var(--paper); border-bottom: 1px solid var(--rule);
+    }
+    .rec-plot { aspect-ratio: auto; height: 46rem; margin: 0 0 1.25rem 2.75rem; border: 0; border-left: 1px solid var(--ink-2); }
+    .rec-tick { top: var(--at); left: -2.75rem; transform: translateY(-50%); }
+  }
+  @media (pointer: coarse) { button.rec-row { min-height: 2.75rem; } }
+</style>
+
+<script>
+  type Row = [artist: string, title: string, year: number | null, rating: number];
+
+  const figure = document.querySelector<HTMLElement>('.rec')!;
+  const plot = figure.querySelector<HTMLElement>('.rec-plot')!;
+  const [up, across] = figure.querySelectorAll('svg');
+  const [name, artist, facts] = figure.querySelectorAll('.rec-pick p');
+  const first = Number(figure.dataset.first);
+  const years = Number(figure.dataset.years);
+  const tallest = Number(figure.dataset.tallest);
+
+  let shelves: Row[][] | undefined;
+  let only = 0;
+  let year = 0;
+  let row = 0;
+
+  // The list is only needed once someone explores the chart.
+  const load = async () => {
+    if (shelves) return shelves;
+    const rows = (await import('../../data/records.json')).default as Row[];
+    return (shelves = Array.from({ length: years }, (_, i) => rows.filter((r) => r[2] === first + i)));
+  };
+
+  const show = (y: number, r: number) => {
+    const record = shelves![y][r];
+    [year, row] = [y, r];
+    name.textContent = record[1];
+    artist.textContent = record[0];
+    facts.textContent = `${record[2]} · ${'★'.repeat(record[3])}${record[3] % 1 ? '½' : ''}`;
+    const place = (svg: SVGElement, x: number, yy: number) => {
+      const mark = svg.querySelector<SVGElement>('.rec-mark')!;
+      mark.setAttribute('x', String(x));
+      mark.setAttribute('y', String(yy));
+      mark.style.visibility = 'visible';
+    };
+    place(up, y * 12, (tallest - r - 1) * 5);
+    place(across, r * 5, y * 12);
+  };
+
+  // The record nearest to a place on a shelf, skipping ratings that are filtered out.
+  const nearest = (y: number, at: number) => {
+    let best = -1;
+    shelves![y].forEach((r, i) => {
+      if ((!only || r[3] === only) && (best < 0 || Math.abs(i - at) < Math.abs(best - at))) best = i;
+    });
+    return best;
+  };
+
+  const point = async (event: PointerEvent) => {
+    const { clientX, clientY } = event;
+    await load();
+    const box = plot.getBoundingClientRect();
+    const x = (clientX - box.left) / box.width;
+    const y = (clientY - box.top) / box.height;
+    const down = getComputedStyle(up).display === 'none';
+    const column = Math.min(years - 1, Math.max(0, Math.floor((down ? y : x) * years)));
+    const found = nearest(column, Math.floor((down ? x : 1 - y) * tallest));
+    if (found >= 0) show(column, found);
+  };
+  plot.addEventListener('pointermove', point);
+  plot.addEventListener('pointerdown', point);
+
+  plot.addEventListener('keydown', async (event) => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    await load();
+    if (step[0]) {
+      for (let y = year + step[0]; y >= 0 && y < years; y += step[0]) {
+        const found = nearest(y, row);
+        if (found >= 0) return show(y, found);
+      }
+    } else {
+      for (let r = row + step[1]; r >= 0 && r < shelves![year].length; r += step[1]) {
+        if (!only || shelves![year][r][3] === only) return show(year, r);
+      }
+    }
+  });
+
+  const buttons = figure.querySelectorAll<HTMLButtonElement>('button[data-rating]');
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      only = only === Number(button.dataset.rating) ? 0 : Number(button.dataset.rating);
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.rating) === only)));
+      figure.querySelectorAll<SVGElement>('svg [data-rating]').forEach((block) =>
+        block.toggleAttribute('data-dim', only > 0 && Number(block.dataset.rating) !== only));
+    }),
+  );
+</script>

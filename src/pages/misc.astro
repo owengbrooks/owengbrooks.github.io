@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Records from '../components/figures/Records.astro';
+import records from '../data/records.json';
+import { site } from '../data/site';
+
+const page = { title: `${site.misc.label} — ${site.name}`, description: site.misc.label, path: site.misc.href };
+
+const favourites = records.filter(([, , , rating]) => rating === 5);
+---
+<Base page={page} noindex>
+  <h1 class="visually-hidden">{site.misc.label}</h1>
+  <div class="wrap">
+    <section class="music" id="music" aria-labelledby="music-title">
+      <h2 class="visually-hidden" id="music-title">Music</h2>
+      <Records />
+    </section>
+    <section class="section">
+      <h2>Five Stars</h2>
+      <ul>
+        {favourites.map(([by, title, year]) => (
+          <li>
+            <span class="num">{year}</span>
+            <span><strong>{title}</strong> <span class="by">{by}</span></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .music { padding-block: clamp(1rem, 0.5rem + 1.5vw, 2rem) var(--section); }
+  /* Lines the first row up with the heading beside it. */
+  ul { columns: 2; column-gap: 2.5rem; margin-top: -0.5rem; }
+  li {
+    display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); break-inside: avoid;
+    padding-block: 0.6rem; border-bottom: 1px solid var(--rule); font-size: var(--step--1); line-height: 1.45;
+  }
+  li .num, .by { color: var(--ink-2); }
+  strong, .by { display: block; overflow-wrap: anywhere; }
+  @media (max-width: 44rem) { ul { columns: 1; } }
+</style>

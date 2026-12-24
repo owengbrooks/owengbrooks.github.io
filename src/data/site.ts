@@ -14,6 +14,8 @@ export const site = {
     { label: 'LinkedIn', href: 'https://linkedin.com/in/owen-brooks1' },
     { label: 'GitHub', href: 'https://github.com/owengbrooks' },
   ],
+  // Linked only from the footer, and kept out of search engines, the sitemap and llms.txt.
+  misc: { label: 'Misc', href: '/misc.html' },
   nav: [
     { label: 'About', href: '/' },
     { label: 'Research', href: '/research.html' },
