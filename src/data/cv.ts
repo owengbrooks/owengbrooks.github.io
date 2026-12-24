@@ -18,6 +18,16 @@ export const cvDownloads = [
   { label: 'Résumé (PDF)', href: '/owenbrooks_resume.pdf' },
 ];
 
+// Shown on both the CV and Research pages.
+export const presentations: CvSection = {
+  title: 'Presentations',
+  items: [
+    '“The McKinley Tariff of 1890: Revenue and Protection.” Trade Reading Group, University of Oregon, Eugene, OR. December 2026.',
+    '“The McKinley Tariff of 1890: Input-Output Amplification and Sectoral Reallocation.” Graduate Trade Reading Group, Department of Economics, University of Oregon, Eugene, OR. 2025–2026.',
+    '“Legal History of the Venezuela-Guyana Essequibo Border Dispute.” University of Oregon Spring Undergraduate Research Symposium, Eugene, OR. May 2025.'
+  ]
+};
+
 export const cv: CvSection[] = [
   {
     title: 'Education',
@@ -51,14 +61,7 @@ export const cv: CvSection[] = [
       'Brooks, O. “The McKinley Tariff of 1890: Revenue and Protection.” Working Paper, University of Oregon, 2026. *(Writing sample available upon request.)*'
     ]
   },
-  {
-    title: 'Presentations',
-    items: [
-      '“The McKinley Tariff of 1890: Revenue and Protection.” Trade Reading Group, University of Oregon, Eugene, OR. December 2026.',
-      '“The McKinley Tariff of 1890: Input-Output Amplification and Sectoral Reallocation.” Graduate Trade Reading Group, Department of Economics, University of Oregon, Eugene, OR. 2025–2026.',
-      '“Legal History of the Venezuela-Guyana Essequibo Border Dispute.” University of Oregon Spring Undergraduate Research Symposium, Eugene, OR. May 2025.'
-    ]
-  },
+  presentations,
   {
     title: 'Grants & Fellowships',
     entries: [

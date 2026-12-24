@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import Paper from '../components/Paper.astro';
+import CvSection from '../components/cv/CvSection.astro';
 import TariffSchedule from '../components/figures/TariffSchedule';
 import AggregateTariff from '../components/figures/AggregateTariff';
+import { presentations } from '../data/cv';
 import { pages, research, site } from '../data/site';
 
 const leadPaper = research.papers[0];
@@ -53,6 +55,8 @@ const jsonLd = {
         ))}
       </div>
     </section>
+
+    <CvSection section={presentations} />
 
     <section class="section">
       <h2>Research Interests</h2>

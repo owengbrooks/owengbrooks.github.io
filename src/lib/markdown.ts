@@ -1,4 +1,4 @@
-import { cv, cvDownloads } from '../data/cv';
+import { cv, cvDownloads, presentations } from '../data/cv';
 import { home, pages, personDescription, research, site } from '../data/site';
 
 interface PageMeta {
@@ -57,6 +57,8 @@ export const renderResearchMarkdown = (): string => {
     pageHeader(pages.research),
     '## Working Papers',
     ...papers,
+    `## ${presentations.title}`,
+    (presentations.items ?? []).map((item) => `- ${item}`).join('\n'),
     '## Research Interests',
     research.interests,
   ].join('\n\n') + '\n';
