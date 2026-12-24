@@ -1,0 +1,39 @@
+---
+import { figures } from '../../data/site';
+
+const { note, alt } = figures.sugar;
+---
+<figure class="sugar">
+  <!-- The scan is stored as ink on a transparent ground, so it is printed in the page's own colours. -->
+  <div class="band"><div class="ink" role="img" aria-label={alt}></div></div>
+  <figcaption class="wrap">{note}</figcaption>
+</figure>
+
+<style>
+  /* The lines run off both sides of the window and fade into the page on every edge. */
+  .band {
+    --w: max(72rem, 155vw);
+    position: relative;
+    height: min(calc(var(--w) * 0.235), 33rem);
+    overflow: hidden;
+    mask:
+      linear-gradient(transparent, #000 24%, #000 58%, transparent 97%),
+      linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+    mask-composite: intersect;
+  }
+  .ink {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--w) * -0.01);
+    width: var(--w);
+    aspect-ratio: 4733 / 1264;
+    transform: translateX(-41%);
+    background: var(--ink);
+    mask: url('/sugar-1890-3200.webp') 0 0 / 100% 100% no-repeat;
+  }
+  @media (max-width: 48rem) {
+    .ink { transform: translateX(-29%); mask-image: url('/sugar-1890-1800.webp'); }
+  }
+
+  figcaption { margin-top: 0.5rem; color: var(--ink-2); font-size: var(--step--1); line-height: 1.5; text-align: center; text-wrap: balance; }
+</style>

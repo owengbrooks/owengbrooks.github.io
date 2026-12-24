@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Paper from '../components/Paper.astro';
 import CvSection from '../components/cv/CvSection.astro';
 import TariffSchedule from '../components/figures/TariffSchedule';
+import SugarPage from '../components/figures/SugarPage.astro';
 import AggregateTariff from '../components/figures/AggregateTariff';
 import { presentations } from '../data/cv';
 import { pages, research, site } from '../data/site';
@@ -39,6 +40,7 @@ const jsonLd = {
 ---
 <Base page={pages.research} jsonLd={jsonLd}>
   <h1 class="visually-hidden">Research</h1>
+  <SugarPage />
   <div class="wrap">
     <section class="section first">
       <h2>Working Papers</h2>

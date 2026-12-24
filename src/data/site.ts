@@ -89,4 +89,8 @@ export const figures = {
     title: 'The Aggregate Tariff Hides McKinley',
     note: 'Fiscal years ending June 30. Points: FY1890 and FY1892. Source: Historical Statistics of the United States (1975), series U 207-212.',
   },
+  sugar: {
+    note: 'Sugar imports by grade, 1889 and 1890. Foreign Commerce and Navigation of the United States, 1890, p. 718. Scan: HathiTrust, University of Michigan.',
+    alt: 'Lines from a printed table in the 1890 volume of Foreign Commerce and Navigation of the United States: sugar imports by polariscope test, with rates of duty, quantities, values and duties.',
+  },
 };

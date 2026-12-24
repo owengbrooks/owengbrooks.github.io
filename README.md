@@ -32,3 +32,5 @@ Both figures were recovered from the vector charts in the December 2026 slides (
 
 - `schedule.json`: one row per tariff line. `a` is the 1883 rate and `b` the 1890 rate, in percent. `w` is the line's imports relative to the largest line, read from the circle's area, so it is approximate. `name` is optional; only the four lines labelled in the slides have one.
 - `aggregate.json`: duties collected as a percentage of import value, by fiscal year.
+
+The 1890 sugar lines at the top of the research page are `public/sugar-1890-*.webp`: a library scan, straightened and stored as ink on a transparent ground so it follows the light and dark colours. No type was redrawn.
