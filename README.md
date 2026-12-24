@@ -9,7 +9,7 @@ Personal academic website, built with [Astro](https://astro.build). React is use
 | Bio, experience, contact, papers, abstract | `src/data/site.ts` |
 | CV page | `src/data/cv.ts` |
 | PDFs (CV, résumé, slides) | replace the file in `public/`, same name |
-| Records on the Misc page | `src/data/records.json`: artist, title, year, rating out of 5 |
+| Records on the Misc page | `src/data/records.json`: artist, title, year, rating out of 5, genre (from Discogs) |
 | Figure data | `src/data/schedule.json`, `src/data/aggregate.json` |
 | Colours, fonts, spacing | `src/styles/global.css` |
 
