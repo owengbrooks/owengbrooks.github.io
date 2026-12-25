@@ -31,41 +31,38 @@
 }
 .ts circle[data-change='same'] { fill-opacity: 0.55; }
 .js .ts[data-year='1883'] circle[data-line] { transform: translateY(var(--dy)); }
-.ts[data-show='raised'] circle[data-line]:not([data-change='raised']),
-.ts[data-show='cut'] circle[data-line]:not([data-change='cut']),
-.ts[data-show='same'] circle[data-line]:not([data-change='same']) { opacity: 0.1; }
+.ts circle[data-off] { opacity: 0.08; }
 .ts-ring { fill: none; stroke: var(--ink); stroke-width: 1.75; pointer-events: none; }
 
-.ts-tick, .ts-nochange, .ts-label, .ts-tip { position: absolute; pointer-events: none; white-space: nowrap; }
+.ts-tick, .ts-label, .ts-tip { position: absolute; pointer-events: none; white-space: nowrap; }
 .ts-tick-x { top: calc(100% + 0.35rem); transform: translateX(-50%); }
 .ts-tick-y { right: calc(100% + 0.5rem); transform: translateY(-50%); }
 .ts-axis-y { position: absolute; top: 0; left: 0; color: var(--ink); }
 .ts-axis-x { position: absolute; right: 0; bottom: 0.35rem; color: var(--ink); }
-.ts-nochange { transform: translate(-50%, -50%) rotate(-45deg) translateY(0.8rem); }
 
 .ts-label {
-  color: var(--ink); text-align: center; transition: opacity 300ms 900ms;
-  text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 3px var(--paper);
+  color: var(--ink); text-align: center; line-height: 1rem; transition: opacity 200ms;
+  text-shadow: 0 0 2px var(--paper), 0 0 2px var(--paper), 0 0 3px var(--paper), 0 0 3px var(--paper);
 }
-.js .ts[data-year='1883'] .ts-label { opacity: 0; transition-delay: 0ms; }
-.ts[data-show='same'] .ts-label,
-.ts[data-show='raised'] .ts-label[data-name$='sugar'],
-.ts[data-show='cut'] .ts-label:not([data-name$='sugar']) { opacity: 0; transition-delay: 0ms; }
-/* Offsets grow with the chart (cqi) because the circles do. */
-.ts-label[data-name='Tin plate'] { transform: translate(-50%, calc(-100% - 1.8cqi - 0.15rem)); }
-.ts-label[data-name='Dress goods'] { transform: translate(-50%, calc(1.9cqi + 0.15rem)); }
-.ts-label[data-name='Cane sugar'] { transform: translate(calc(-100% + 0.75rem), calc(-100% - 3.3cqi - 0.15rem)); text-align: right; }
-.ts-label[data-name='Beet sugar'] { transform: translate(0.1rem, calc(-100% - 3.3cqi - 0.15rem)); text-align: left; }
+.js .ts[data-year='1883'] .ts-label { opacity: 0; }
+.js .ts[data-year='1890'] .ts-label { transition-delay: 900ms; }
+.js .ts .ts-label[data-off] { opacity: 0.15; transition-delay: 0ms; }
 
 .ts-tip {
-  z-index: 1; display: grid; padding: 0.5rem 0.7rem;
-  background: var(--paper); border: 1px solid var(--rule); color: var(--ink-2);
-  transform: translate(1.25rem, calc(-100% - 0.5rem));
+  z-index: 1; display: grid; gap: 0.1rem; padding: 0.6rem 0.75rem; white-space: normal;
+  background: var(--paper); border: 1px solid var(--ink-2); color: var(--ink-2);
 }
 .ts-tip strong { color: var(--ink); font-size: 0.9375rem; }
-.ts-tip[data-side='left'] { transform: translate(calc(-100% - 1.25rem), calc(-100% - 0.5rem)); }
-.ts-tip[data-below] { transform: translate(1.25rem, 0.5rem); }
-.ts-tip[data-below][data-side='left'] { transform: translate(calc(-100% - 1.25rem), 0.5rem); }
+.ts-tip .ts-rates { color: var(--ink); font: 500 var(--step-1) / 1.4 var(--display); }
+.ts-pair { display: flex; justify-content: space-between; gap: 1rem; }
+
+.ts-find { gap: 0 1.5rem; justify-content: flex-start; margin-top: -1rem; }
+.ts select, .ts input {
+  min-height: 2.75rem; padding: 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0;
+  background: var(--paper); color: var(--ink); font: inherit; font-size: var(--step--1);
+}
+.ts input { flex: 0 1 12rem; min-width: 0; }
+.ts input::placeholder { color: var(--ink-2); opacity: 1; }
 
 .ts figcaption { font-size: var(--step--1); line-height: 1.5; color: var(--ink-2); max-width: 60ch; }
 .ts details { margin-top: 0.5rem; font-size: var(--step--1); }
@@ -74,10 +71,23 @@
 .ts table { width: 100%; border-collapse: collapse; }
 .ts thead th { position: sticky; top: 0; background: var(--paper); box-shadow: 0 1px var(--rule); font-weight: 600; }
 .ts th, .ts td { padding: 0.35rem 0.75rem 0.35rem 0; text-align: right; font-weight: 400; }
+.ts th:last-child, .ts td:last-child { padding-right: 0; }
 .ts th:first-child { text-align: left; }
+.ts tbody tr { border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.ts tr[aria-current] { background: var(--wash); }
+.ts table button { min-height: 1.75rem; padding: 0; border: 0; color: inherit; text-align: inherit; }
+.ts thead button { font-weight: 600; }
+.ts [aria-sort] button, .ts tbody button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.ts small { display: block; font-size: 0.8125rem; color: var(--ink-2); }
 
 html:not(.js) .ts-controls { display: none; }
 @container (max-width: 26rem) {
   .ts-frame { font-size: 0.75rem; padding-left: 2.3rem; }
   .ts-controls { margin-bottom: 0.5rem; }
+  .ts-controls > div { gap: 0 1rem; }
+  .ts-find { margin-top: -0.5rem; flex-wrap: nowrap; gap: 1rem; }
+  .ts select, .ts input { flex: 1 1 0; min-width: 0; }
+  .ts-change { display: none; }
+  .ts th, .ts td { padding-right: 0.4rem; }
+  .ts table { font-size: 0.8125rem; }
 }

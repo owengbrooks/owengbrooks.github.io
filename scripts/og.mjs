@@ -86,7 +86,8 @@ const sy = (v) => PLOT_Y + PLOT_SIZE - (v / 100) * PLOT_SIZE;
 
 const raw = JSON.parse(readFileSync(new URL('../src/data/schedule.json', import.meta.url), 'utf8'));
 const rows = raw.filter((d) => d.a >= 0 && d.a <= 100 && d.b >= 0 && d.b <= 100);
-const maxW = Math.max(...rows.map((d) => d.w));
+const maxM = Math.max(...rows.map((d) => d.m));
+const steady = (d) => Math.abs(d.b - d.a) <= 2;
 
 const ticks = [0, 25, 50, 75, 100];
 const gridLines = ticks
@@ -98,12 +99,12 @@ const gridLines = ticks
 
 const diagonal = `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(100)}" y2="${sy(100)}" stroke="${C.ink2}" stroke-opacity="0.45" stroke-width="1.25"/>`;
 
-// Draw grey first, then coloured (largest first so smaller points stay visible on top).
-const same = rows.filter((d) => d.b === d.a).sort((p, q) => q.w - p.w);
-const changed = rows.filter((d) => d.b !== d.a).sort((p, q) => q.w - p.w);
+// Draw grey first, then coloured (the data is largest first, so smaller points stay visible on top).
+const same = rows.filter(steady);
+const changed = rows.filter((d) => !steady(d));
 
 const circle = (d, color, opacity) => {
-  const r = Math.max(MIN_R, Math.sqrt(d.w / maxW) * MAX_R);
+  const r = Math.max(MIN_R, Math.sqrt(d.m / maxM) * MAX_R);
   return `<circle cx="${sx(d.a).toFixed(1)}" cy="${sy(d.b).toFixed(1)}" r="${r.toFixed(2)}" fill="${color}" fill-opacity="${opacity}" stroke="${C.paper}" stroke-width="1"/>`;
 };
 

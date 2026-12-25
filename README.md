@@ -29,9 +29,7 @@ Pushing to `main` builds and publishes the site (`.github/workflows/deploy.yml`)
 
 ## Figure data
 
-Both figures were recovered from the vector charts in the December 2026 slides (`public/owenbrooks_mckinley_slides.pdf`).
-
-- `schedule.json`: one row per tariff line. `a` is the 1883 rate and `b` the 1890 rate, in percent. `w` is the line's imports relative to the largest line, read from the circle's area, so it is approximate. `name` is optional; only the four lines labelled in the slides have one.
-- `aggregate.json`: duties collected as a percentage of import value, by fiscal year.
+- `schedule.json`: one row per tariff line, largest imports first. `a` and `b` are duties paid as a percentage of import value in fiscal 1890 (1883 tariff) and fiscal 1892 (1890 tariff). `m` is 1889–90 imports in millions of dollars, 0 when under $50,000. `group` is a key of `figures.schedule.groups` in `site.ts`. `law` is optional: the duty under each tariff, for lines where one rate covers most of the imports.
+- `aggregate.json`: duties collected as a percentage of import value, by fiscal year. Recovered from the vector chart in the December 2026 slides (`public/owenbrooks_mckinley_slides.pdf`).
 
 The 1890 sugar lines at the top of the research page are `public/sugar-1890-*.webp`: a library scan, straightened and stored as ink on a transparent ground so it follows the light and dark colours. No type was redrawn.

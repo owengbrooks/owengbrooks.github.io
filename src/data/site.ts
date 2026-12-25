@@ -93,7 +93,17 @@ export const research = {
 export const figures = {
   schedule: {
     title: 'The Tariff Schedule, Line by Line',
-    note: 'Each circle is a tariff line; area proportional to 1889–90 imports. 5 lines above 100% not shown ($8M).',
+    note: 'Each circle is a tariff line; area proportional to 1889–90 imports. Rates are duties paid as a share of import value, fiscal 1890 and 1892; many duties were set in cents, so prices moved them too. Steady: within 2 points. 4 lines above 100% are only in the list.',
+    groups: {
+      F: 'Food, drink and tobacco',
+      T: 'Textiles and clothing',
+      M: 'Metals and machinery',
+      C: 'Chemicals, oils and dyes',
+      G: 'Glass, stone and coal',
+      L: 'Leather, hides and furs',
+      W: 'Wood, paper and books',
+      O: 'Other goods',
+    },
   },
   aggregate: {
     title: 'The Aggregate Tariff Hides McKinley',
