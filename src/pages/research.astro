@@ -4,6 +4,7 @@ import Paper from '../components/Paper.astro';
 import CvSection from '../components/cv/CvSection.astro';
 import TariffSchedule from '../components/figures/TariffSchedule';
 import SugarPage from '../components/figures/SugarPage.astro';
+import TradeMap from '../components/figures/TradeMap';
 import AggregateTariff from '../components/figures/AggregateTariff';
 import { presentations } from '../data/cv';
 import { pages, research, site } from '../data/site';
@@ -58,6 +59,8 @@ const jsonLd = {
       </div>
     </section>
 
+    <div class="trade"><TradeMap client:visible /></div>
+
     <CvSection section={presentations} />
 
     <section class="section">
@@ -86,6 +89,11 @@ const jsonLd = {
     margin-top: var(--section);
     max-width: 52rem;
     min-width: 0;
+  }
+
+  .trade {
+    padding-block: 1.5rem var(--section);
+    border-top: 1px solid var(--rule);
   }
 
   .interests {

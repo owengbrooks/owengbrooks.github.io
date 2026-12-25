@@ -109,6 +109,12 @@ export const figures = {
     title: 'The Aggregate Tariff Hides McKinley',
     note: 'Fiscal years ending June 30. Points: FY1890 and FY1892. Source: Historical Statistics of the United States (1975), series U 207-212.',
   },
+  trade: {
+    title: 'U.S. Trade by Country, 1890',
+    note: 'Fiscal year ending June 30, 1890. The width of each route is proportional to value. Routes are schematic. Exports are domestic merchandise. Source: Foreign Commerce and Navigation of the United States, 1890. Borders of 1890: CShapes 2.0. The totals include about $3 million of imports and $2 million of exports recorded only as “all other” places, which are not on the map.',
+    // Millions of dollars, as printed in the source.
+    totals: { i: 789.3, e: 845.3 },
+  },
   sugar: {
     note: 'Sugar imports by grade, 1889 and 1890. Foreign Commerce and Navigation of the United States, 1890, p. 718. Scan: HathiTrust, University of Michigan.',
     alt: 'Lines from a printed table in the 1890 volume of Foreign Commerce and Navigation of the United States: sugar imports by polariscope test, with rates of duty, quantities, values and duties.',
