@@ -49,6 +49,14 @@ export const pages = {
     path: '/cv.html',
     markdown: '/cv.md',
   },
+  // Linked from the Legislative Revenue Office entry on the CV, not from the menu.
+  tax: {
+    title: 'Fifty-state income tax simulator — Owen Brooks',
+    description:
+      'How Owen Brooks built and checked a 2025 income tax simulator for the fifty states and D.C. at the Oregon Legislative Revenue Office.',
+    path: '/tax-simulator.html',
+    markdown: '/tax-simulator.md',
+  },
 };
 
 export const home = {
@@ -94,5 +102,47 @@ export const figures = {
   sugar: {
     note: 'Sugar imports by grade, 1889 and 1890. Foreign Commerce and Navigation of the United States, 1890, p. 718. Scan: HathiTrust, University of Michigan.',
     alt: 'Lines from a printed table in the 1890 volume of Foreign Commerce and Navigation of the United States: sugar imports by polariscope test, with rates of duty, quantities, values and duties.',
+  },
+};
+
+export const tax = {
+  title: 'Fifty-State Income Tax Simulator',
+  where: 'Oregon Legislative Revenue Office, August – October 2026',
+  intro:
+    'At the Legislative Revenue Office I built a tool that gives a household’s 2025 income tax in every state and D.C. It covers 17,340 kinds of household, at any wage up to $500,000. The tax rules come from [PolicyEngine US](https://policyengine.org/us), an open-source model of federal and state tax law. My work was turning a slow model into instant answers, and finding out how far those answers can be trusted.',
+  curves: {
+    title: 'State Income Tax by Wages, 2025',
+    note: 'For a renter with wage income only, one earner, children aged 10. Each line is a state. Below zero, credits exceed tax and the state pays the household. Circles mark jumps of $50 or more on a single dollar of wages. Maryland includes its county tax. Computed with PolicyEngine US 1.779.3.',
+  },
+  steps: {
+    heading: 'Finding every jump',
+    text: [
+      'The simple way to make a tax model fast is to price every $1,000 of income and draw straight lines between the answers. That fails wherever a credit ends abruptly, because the straight line turns a sudden jump into a gentle slope.',
+      'So I priced every household at every $25 of income, found each place the tax rate changed, and priced those stretches again dollar by dollar. That located 2.5 million changes of rate. Between them the tax is a straight line, so the tool stores only where each line starts and its slope.',
+    ],
+    title: 'In Maine, the 50,000th dollar of wages costs $300',
+    note: 'State income tax for a single filer with no children, by wages, 2025.',
+    grid: 'Priced every $1,000, the jump looks like a slope',
+    exact: 'Priced to the dollar, it is a jump',
+  },
+  checks: {
+    heading: 'Checking it',
+    text: [
+      'There are two ways for a figure to be wrong: the tool can misstate the model, or the model can misstate the law. I tested them separately. For the second I used TAXSIM, the tax calculator run by the National Bureau of Economic Research.',
+    ],
+    rows: [
+      { figure: '$1.56', result: 'Largest error in state tax, tool against PolicyEngine. In federal tax, $2.96.', size: '346,817,340 incomes, 2025' },
+      { figure: '89.8%', result: 'Federal tax agrees to the dollar, PolicyEngine against TAXSIM.', size: '1,785 households, 2022' },
+      { figure: '$16', result: 'Median difference in state tax, PolicyEngine against TAXSIM. 44.9% agree within $10.', size: '1,785 households, 2022' },
+    ],
+    after:
+      'All but one of the federal differences trace to a documented cause. The state differences do not all: 788 households are not yet traced, so I would not quote a state figure as settled law. TAXSIM accepts no year after 2023, so the 2025 figures have no outside check.',
+  },
+  oregon: {
+    heading: 'Changing Oregon’s law',
+    text: [
+      'A stored answer cannot say what happens if the law changes. For Oregon I separated the calculation in two: the federal figures that Oregon’s return reads, which are stored, and Oregon’s own 2025 income tax, which is written out as code and runs on top of them. Change a bracket, a credit or the federal tax subtraction, and thirty example households are priced again at once.',
+      'Under current law, that code matches PolicyEngine’s Oregon tax at all 8,181,684 incomes tested, to within two cents.',
+    ],
   },
 };

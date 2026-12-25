@@ -1,0 +1,55 @@
+.tc { container-type: inline-size; min-width: 0; }
+.tc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 2rem; }
+.tc-title { font: 500 var(--step-2) / 1.3 var(--display); }
+.tc button { padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; cursor: pointer; }
+.tc button:hover, .tc button[aria-pressed='true'] { color: var(--ink); }
+
+.tc-households { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-size: var(--step--1); }
+.tc .tc-households button { min-height: 2.75rem; text-decoration: underline 2px transparent; text-underline-offset: 0.45em; }
+.tc .tc-households button[aria-pressed='true'] { text-decoration-color: var(--accent); }
+
+/* The sentence changes length as you read along the line; the chart below must not move. */
+.tc-read { min-height: 3.2em; margin-top: 0.75rem; font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); }
+.tc-read strong { color: var(--ink); }
+
+.tc-frame { padding: 0.5rem 8rem 2.5rem 4.2rem; font-size: 0.8125rem; line-height: 1.3; color: var(--ink-2); }
+.tc-plot { position: relative; height: clamp(19rem, 46cqw, 31rem); touch-action: pan-y; cursor: crosshair; }
+.tc svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tc svg * { vector-effect: non-scaling-stroke; }
+.tc path { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
+.tc-plot path { opacity: 0.38; }
+.tc-plot .tc-on { stroke: var(--accent); stroke-width: 3; opacity: 1; }
+.tc-grid { stroke: var(--rule); }
+.tc-zero { stroke: var(--same); }
+
+.tc-plot span { position: absolute; white-space: nowrap; pointer-events: none; }
+.tc-y { right: calc(100% + 0.6rem); transform: translateY(-50%); }
+.tc-x { top: calc(100% + 0.5rem); transform: translateX(-50%); }
+.tc-x[data-first] { transform: translateX(-1ch); }
+.tc-x i { font-style: normal; }
+.tc-hair { top: 0; bottom: 0; width: 1px; background: var(--same); }
+.tc-step { width: 11px; height: 11px; margin: -5.5px; border: 1.5px solid var(--accent); border-radius: 50%; background: var(--paper); }
+.tc-dot { width: 13px; height: 13px; margin: -6.5px; border: 2px solid var(--paper); border-radius: 50%; background: var(--accent); }
+.tc-name { left: calc(100% + 0.7rem); max-width: 7.3rem; transform: translateY(-50%); color: var(--ink); font-size: 0.9375rem; font-weight: 600; }
+
+.tc-all { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: 0.9rem 0.75rem; margin-top: 1.25rem; }
+.tc .tc-all button { display: grid; gap: 0.3rem; font-size: 0.75rem; line-height: 1.2; text-align: left; }
+.tc-all svg { height: 2.6rem; }
+.tc-all button:hover path { stroke: var(--ink); }
+.tc-all .tc-zero { stroke: var(--rule); }
+.tc-all button[aria-pressed='true'] path { stroke: var(--accent); stroke-width: 2; }
+.tc-all button[aria-pressed='true'] span { font-weight: 600; }
+
+.tc figcaption { margin-top: 1.5rem; max-width: 76ch; font-size: var(--step--1); line-height: 1.5; color: var(--ink-2); }
+
+/* Fifty-one is three rows of seventeen. */
+@container (min-width: 46rem) {
+  .tc-read { min-height: 1.6em; }
+  .tc-all { grid-template-columns: repeat(17, minmax(0, 1fr)); gap: 1.1rem 0.9rem; }
+}
+/* Narrow: the sentence above already names the state. */
+@container (max-width: 38rem) {
+  .tc-read { min-height: 6.2em; }
+  .tc-frame { padding-right: 1.7rem; }
+  .tc-name, .tc-x i { display: none; }
+}

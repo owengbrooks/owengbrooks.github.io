@@ -1,5 +1,5 @@
 import { cv, cvDownloads, presentations } from '../data/cv';
-import { home, pages, personDescription, research, site } from '../data/site';
+import { home, pages, personDescription, research, site, tax } from '../data/site';
 
 interface PageMeta {
   title: string;
@@ -89,6 +89,21 @@ export const renderCvMarkdown = (): string => {
 
   return [pageHeader(pages.cv), downloads, ...sections].join('\n\n') + '\n';
 };
+
+export const renderTaxMarkdown = (): string =>
+  [
+    pageHeader(pages.tax),
+    tax.where,
+    tax.intro,
+    `## ${tax.steps.heading}`,
+    ...tax.steps.text,
+    `## ${tax.checks.heading}`,
+    ...tax.checks.text,
+    tax.checks.rows.map((r) => `- **${r.figure}** ${r.result} (${r.size})`).join('\n'),
+    tax.checks.after,
+    `## ${tax.oregon.heading}`,
+    ...tax.oregon.text,
+  ].join('\n\n') + '\n';
 
 export const renderLlmsTxt = (): string => {
   const entries = [

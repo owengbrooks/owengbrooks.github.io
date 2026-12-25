@@ -88,7 +88,7 @@ export const cv: CvSection[] = [
         org: 'Oregon Legislative Revenue Office · Salem, OR',
         when: 'August 2026 – October 2026',
         bullets: [
-          'Developed Python-based tax microsimulation software to estimate personal income tax liability across all 50 states, supporting nonpartisan revenue analysis and interstate tax policy comparisons for the Oregon Legislature',
+          'Developed Python-based [tax microsimulation software](/tax-simulator.html) to estimate personal income tax liability across all 50 states, supporting nonpartisan revenue analysis and interstate tax policy comparisons for the Oregon Legislature',
           'Translated state statutory tax code — brackets, deductions, exemptions, and credits — into maintainable, validated calculation logic',
           'Drafted an official LRO memo on AI application programming interfaces (APIs), edited and issued by the Legislative Revenue Officer; briefed legislative staff on the technical details to inform AI legislation',
           'Supervised by Chris Allanach, Legislative Revenue Officer'

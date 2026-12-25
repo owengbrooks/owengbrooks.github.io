@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import OneDollar from '../components/figures/OneDollar.astro';
+import TaxCurves from '../components/figures/TaxCurves';
+import { pages, tax } from '../data/site';
+import { inline } from '../lib/inline';
+---
+<Base page={pages.tax}>
+  <div class="wrap">
+    <header>
+      <h1>{tax.title}</h1>
+      <p class="where">{tax.where}</p>
+      <p class="intro" set:html={inline(tax.intro)} />
+    </header>
+
+    <TaxCurves client:visible />
+
+    <section class="section">
+      <h2>{tax.steps.heading}</h2>
+      <div class="body">
+        {tax.steps.text.map((p) => <p set:html={inline(p)} />)}
+        <OneDollar />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>{tax.checks.heading}</h2>
+      <div class="body">
+        {tax.checks.text.map((p) => <p set:html={inline(p)} />)}
+        <dl>
+          {tax.checks.rows.map((r) => (
+            <div>
+              <dt class="num">{r.figure}</dt>
+              <dd>{r.result} <span class="num">{r.size}</span></dd>
+            </div>
+          ))}
+        </dl>
+        <p set:html={inline(tax.checks.after)} />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>{tax.oregon.heading}</h2>
+      <div class="body">
+        {tax.oregon.text.map((p) => <p set:html={inline(p)} />)}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  header { padding-block: clamp(2rem, 1.25rem + 2.5vw, 3.5rem) clamp(2.25rem, 1.75rem + 2vw, 3.5rem); }
+  h1 { font: 500 var(--step-3) / 1.15 var(--display); }
+  .where { margin-top: 0.6rem; color: var(--ink-2); }
+  .intro { margin-top: 1.5rem; max-width: 64ch; }
+
+  .body { display: grid; gap: 1rem; min-width: 0; }
+  .body p { max-width: 64ch; }
+
+  /* The chart above ends in open space, so the first section needs a little room. */
+  .section:first-of-type { margin-top: var(--section); }
+
+  dl { max-width: 48rem; margin-block: 0.75rem; border-top: 1px solid var(--rule); }
+  dl div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); column-gap: 1.5rem; align-items: center; padding-block: 1.1rem; border-bottom: 1px solid var(--rule); }
+  dt { font-size: var(--step-3); font-weight: 350; line-height: 1.1; letter-spacing: -0.02em; }
+  dd span { display: block; margin-top: 0.15rem; color: var(--ink-2); font-size: var(--step--1); }
+  @media (max-width: 40rem) {
+    dl div { grid-template-columns: minmax(0, 1fr); row-gap: 0.4rem; }
+  }
+</style>
