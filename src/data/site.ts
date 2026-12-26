@@ -135,6 +135,16 @@ export const tax = {
     title: 'State Income Tax by Wages, 2025',
     note: 'For a renter with wage income only, one earner, children aged 10. Each line is a state. Below zero, credits exceed tax and the state pays the household. Circles mark jumps of $50 or more on a single dollar of wages. Maryland includes its county tax. Computed with PolicyEngine US 1.779.3.',
   },
+  salt: {
+    heading: 'SALT',
+    text: [
+      'People who itemize can deduct the state and local taxes they paid from their federal income. That is the SALT deduction, and it means a higher state tax comes with a lower federal one.',
+      'It starts only when those taxes are worth more than the standard deduction, $15,750 for a single person, and it stops at a cap, $40,000 in 2025. So the same salary owes different federal tax in different states. At $500,000 of wages, an Oregonian pays $8,488 less federal tax than a Texan. So does a Californian, because both are over the cap.',
+    ],
+    title: 'Federal Tax Saved by the SALT Deduction, 2025',
+    cap: 'The most the $40,000 cap allows',
+    note: 'For a single renter with wage income only and nothing else to deduct. Each line is a state. Owners also deduct property tax, so they start sooner and reach the cap sooner. The cap shrinks above $500,000.',
+  },
   steps: {
     heading: 'Finding every jump',
     text: [

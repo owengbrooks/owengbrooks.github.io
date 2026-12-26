@@ -95,6 +95,8 @@ export const renderTaxMarkdown = (): string =>
     pageHeader(pages.tax),
     tax.where,
     tax.intro,
+    `## ${tax.salt.heading}`,
+    ...tax.salt.text,
     `## ${tax.steps.heading}`,
     ...tax.steps.text,
     `## ${tax.checks.heading}`,

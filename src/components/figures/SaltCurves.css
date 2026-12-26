@@ -1,0 +1,15 @@
+.sc { margin-top: 1.25rem; }
+.sc .tc-title { font-size: var(--step-1); }
+.sc .tc-read { min-height: 3.6em; }
+.sc .tc-plot { height: clamp(17rem, 46cqw, 25rem); }
+.sc select {
+  min-height: 2.75rem; padding: 0; border: 0; border-bottom: 2px solid var(--accent); border-radius: 0;
+  background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; field-sizing: content;
+}
+.sc option { background: var(--paper); color: var(--ink); font-size: 1rem; font-weight: 400; }
+.sc-cap { stroke: var(--ink-2); stroke-dasharray: 3 4; }
+.tc-plot .sc-label { left: 0; transform: translateY(calc(-100% - 0.3rem)); color: var(--ink); }
+
+@container (max-width: 38rem) {
+  .sc .tc-read { min-height: 7.6em; }
+}

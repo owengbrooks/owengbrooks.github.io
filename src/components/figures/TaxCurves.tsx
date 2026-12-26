@@ -3,7 +3,7 @@ import curves from '../../data/tax-curves.json';
 import { tax } from '../../data/site';
 import './TaxCurves.css';
 
-const names = {
+export const names = {
   AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut',
   DE: 'Delaware', DC: 'District of Columbia', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois',
   IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland',
@@ -13,8 +13,8 @@ const names = {
   SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee', TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia',
   WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming',
 };
-type State = keyof typeof names;
-const states = Object.keys(names) as State[];
+export type State = keyof typeof names;
+export const states = Object.keys(names) as State[];
 // Same order as the three curves stored for each state.
 const households = [
   { label: 'Single parent, two children', who: 'A single parent of two' },
@@ -23,13 +23,11 @@ const households = [
 ];
 
 const MAX = 150_000;
-type Point = [wages: number, tax: number];
+export type Point = [wages: number, tax: number];
 // Stored flat as wages, tax, wages, tax. The tax is a straight line between neighbours.
-const points = (state: State, household: number): Point[] => {
-  const flat = curves[state][household];
-  return Array.from({ length: flat.length / 2 }, (_, i) => [flat[2 * i], flat[2 * i + 1]]);
-};
-const taxAt = (line: Point[], wages: number) => {
+export const points = (flat: number[]): Point[] =>
+  Array.from({ length: flat.length / 2 }, (_, i) => [flat[2 * i], flat[2 * i + 1]]);
+export const taxAt = (line: Point[], wages: number) => {
   const i = Math.max(1, line.findIndex(([x]) => x >= wages));
   const [x0, y0] = line[i - 1];
   const [x1, y1] = line[i];
@@ -43,8 +41,8 @@ const range = (lines: Point[][]) => {
   const all = lines.flat().map(([, y]) => y);
   return [Math.min(0, ...all), Math.max(1000, ...all)];
 };
-const path = (line: Point[]) => `M${line.map(([x, y]) => `${x} ${-y}`).join('L')}`;
-const money = (n: number) => `${Math.round(n) < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-US')}`;
+export const path = (line: Point[]) => `M${line.map(([x, y]) => `${x} ${-y}`).join('L')}`;
+export const money = (n: number) => `${Math.round(n) < 0 ? '−' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-US')}`;
 
 const owes = (n: number) => (Math.round(n) < 0 ? `gets ${money(-n)} back` : `owes ${money(n)}`);
 const place = (s: State) => (s === 'DC' ? 'the District of Columbia' : names[s]);
@@ -54,7 +52,7 @@ export default function TaxCurves() {
   const [household, setHousehold] = useState(0);
   const [wages, setWages] = useState(60_000);
 
-  const all = states.map((s) => points(s, household));
+  const all = states.map((s) => points(curves[s][household]));
   const line = all[states.indexOf(state)];
   const steps = stepsIn(line);
   const step = steps.find((s) => s.wages === wages);
