@@ -116,7 +116,7 @@ export const figures = {
   },
   trade: {
     title: 'U.S. Trade by Country, 1890',
-    note: 'Fiscal year ending June 30, 1890. The width of each route is proportional to value. Routes are schematic. Exports are domestic merchandise. Source: Foreign Commerce and Navigation of the United States, 1890. Borders of 1890: CShapes 2.0. The totals include about $3 million of imports and $2 million of exports recorded only as “all other” places, which are not on the map.',
+    note: 'Fiscal year ending June 30, 1890. The width of each route is proportional to value, and darker places and states traded more. States are those of the customs district where goods entered or left the country, not where they were made or used. The source does not divide districts by good, so the routes of a single good stop at the nearest coast. Routes are schematic. Exports are domestic merchandise. Source: Foreign Commerce and Navigation of the United States, 1890. Borders of 1890: CShapes 2.0; state lines are today’s. The totals include about $3 million of imports and $2 million of exports recorded only as “all other” places, which are not on the map.',
     // Millions of dollars, as printed in the source.
     totals: { i: 789.3, e: 845.3 },
   },

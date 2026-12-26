@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { figures } from '../../data/site';
 import {
-  CLOSEST, DRAWN, H, PARTS, W, between, find, fit, geography, goods, hold, key, label, paint, placed, places, sail, split, spot, svgPath, thinning, tint, value, weave, zoomAt,
-  type Flow, type Frame, type Geography, type Point, type Scene, type View,
+  CLOSEST, NEAR, DRAWN, H, PARTS, W, between, find, fit, geography, goods, hold, key, label, paint, placed, places, sail, split, spot, svgPath, thinning, tint, value, weave, zoomAt,
+  partners, ports, states, type Flow, type Frame, type Geography, type Point, type Scene, type Target, type View,
 } from './trade-map';
 import './TradeMap.css';
 
@@ -34,8 +34,9 @@ export default function TradeMap() {
   const [flow, setFlow] = useState<Flow>('i');
   const [good, setGood] = useState<string | null>(null);
   const [place, setPlace] = useState<number | null>(null);
-  const [hover, setHover] = useState<number | null>(null);
-  const [more, setMore] = useState({ places: false, goods: false, parts: false });
+  const [state, setState] = useState<string | null>(null);
+  const [hover, setHover] = useState<Target | null>(null);
+  const [more, setMore] = useState({ places: false, goods: false, states: false, parts: false });
   const [frame, setFrame] = useState<Frame>({ w: W, h: H });
   // The view the controls and the key describe. While the map moves, only the canvas follows.
   const [view, setView] = useState<View>({ x: W / 2, y: H / 2, k: 1 });
@@ -49,9 +50,17 @@ export default function TradeMap() {
   const fingers = useRef(new Map<number, Point>());
   const dragged = useRef(false);
 
-  const strands = useMemo(() => weave(flow, good), [flow, good]);
+  const web = weave(flow, good);
   const ranked = useMemo(() => places.map((_, i) => i).filter((i) => value(places[i], flow, good) >= 0.05)
     .sort((a, b) => value(places[b], flow, good) - value(places[a], flow, good)), [flow, good]);
+  // Ports join the names once the map is close enough to show them.
+  const ranks = useMemo(() => {
+    const landed = new Map(web.legs.map((s) => [s.index + places.length, 0]));
+    for (const s of web.legs) landed.set(s.index + places.length, landed.get(s.index + places.length)! + s.width);
+    const lanes = new Map(web.lanes.map((s) => [s.index, s.width]));
+    return [...lanes, ...landed].sort((a, b) => b[1] - a[1]).map(([i]) => i);
+  }, [web]);
+  const stateList = useMemo(() => Object.keys(states).filter((k) => states[k][flow] >= 0.05).sort((a, b) => states[b][flow] - states[a][flow]), [flow]);
   const goodsList = useMemo(() => goods[flow]
     .map((g) => ({ name: g, v: places.reduce((s, p) => s + value(p, flow, g), 0) }))
     .filter((g) => g.v >= 0.05).sort((a, b) => b.v - a.v), [flow]);
@@ -62,15 +71,17 @@ export default function TradeMap() {
 
   /** What the canvas draws from. Moving the map changes this and repaints, without rendering the component. */
   const live = useRef({
-    scene: { view, frame, flow, good, strands, hover, place, parts, strong, labels: [], spread: 0, clock: 0, colors: null } as unknown as Scene,
-    fine, ranked, start: 0, seen: false, inSight: false, request: 0, settle: 0, named: null as View | null,
+    scene: { view, frame, flow, good, web, hover, place, state, parts, strong, labels: [], spread: 0, clock: 0, colors: null } as unknown as Scene,
+    fine, ranked, ranks, start: 0, seen: false, inSight: false, request: 0, settle: 0, named: null as View | null,
   }).current;
-  Object.assign(live.scene, { frame, flow, good, strands, hover, place, parts, strong });
-  Object.assign(live, { fine, ranked });
+  Object.assign(live.scene, { frame, flow, good, web, hover, place, state, parts, strong });
+  Object.assign(live, { fine, ranked, ranks });
 
   const name = () => {
     const { scene } = live;
-    scene.labels = label(scene.place === null ? live.ranked : [scene.place, ...live.ranked.filter((i) => i !== scene.place)], scene.view, scene.frame);
+    const all = scene.view.k < NEAR ? live.ranked : live.ranks;
+    const first = scene.place !== null ? [scene.place] : scene.state !== null && scene.view.k >= NEAR ? live.ranks.filter((i) => ports[i - places.length]?.state === scene.state) : [];
+    scene.labels = label([...first, ...all.filter((i) => !first.includes(i))], scene.view, scene.frame);
     live.named = scene.view;
   };
   /** Repaints before the next frame, however often it is asked. */
@@ -156,7 +167,7 @@ export default function TradeMap() {
 
   useEffect(redraw);
   useEffect(() => { live.start = performance.now(); }, [flow, good]);
-  useEffect(name, [ranked, place]);
+  useEffect(name, [ranked, place, state]);
 
   const close = view.k > 1;
   useEffect(() => {
@@ -183,13 +194,21 @@ export default function TradeMap() {
     const from = live.scene.view;
     stop.current = ease(280, (t) => look(zoomAt(from, frame, from.k * by ** t, frame.w / 2, frame.h / 2)));
   };
-  /** Chooses a place from the list, bringing the map and the place into sight. */
-  const show = (i: number) => {
-    setPlace(i);
+  /** Chooses a place or a state, or neither. */
+  const choose = (t: Target | null) => {
+    setPlace(typeof t === 'number' ? t : null);
+    setState(typeof t === 'string' ? t : null);
+    // The source does not give goods by port, so a state is shown for all goods.
+    if (typeof t === 'string') setGood(null);
+  };
+  /** Chooses from a list, bringing the map and the place into sight. */
+  const show = (t: Target) => {
+    choose(t);
+    const target = typeof t === 'number' ? places[t].at : ports.find((p) => p.state === t)!.at;
     const from = live.scene.view;
-    const [x, y] = spot(places[i].at, from, frame);
+    const [x, y] = spot(target, from, frame);
     if (x < 20 || x > frame.w - 20 || y < 20 || y > frame.h - 20) {
-      const to = hold({ ...from, x: places[i].at[0], y: places[i].at[1] }, frame);
+      const to = hold({ ...from, x: target[0], y: target[1] }, frame);
       stop.current();
       stop.current = ease(400, (t) => look({ k: from.k, x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t }));
     }
@@ -243,8 +262,12 @@ export default function TradeMap() {
     setHover(null);
     if (good !== null && !goods[next].includes(good)) setGood(null);
   };
-  const tip = hover !== null && hover !== place && (() => {
-    const p = places[hover];
+  const site = (t: Target) => (typeof t === 'number' ? places[t] : { ...states[t], at: ports.find((p) => p.state === t)?.at ?? [0, 0] as Point });
+  const tip = hover !== null && hover !== place && hover !== state && (() => {
+    const p = site(hover);
+    // With a place or a state chosen, pointing at its partners gives the trade between the two.
+    const chosen = place ?? state;
+    const shared = chosen !== null && typeof chosen !== typeof hover ? partners(chosen, flow).find(([k]) => k === hover)?.[1] ?? 0 : null;
     const [x, y] = spot(p.at, live.scene.view, frame);
     const w = 224;
     const style: CSSProperties = { width: w, left: between(0, x > frame.w / 2 ? x - w - 14 : x + 14, frame.w - w) };
@@ -252,7 +275,8 @@ export default function TradeMap() {
     return (
       <div className="tm-tip num" style={style}>
         <strong>{p.name}</strong>
-        {good !== null && <span>{good}: {dollars(value(p, flow, good))}</span>}
+        {good !== null && typeof hover === 'number' && <span>{good}: {dollars(value(places[hover], flow, good))}</span>}
+        {shared !== null && <span>{direction} {flow === 'i' ? 'from' : 'to'} {places[(typeof hover === 'number' ? hover : place)!].name} through {states[(typeof hover === 'string' ? hover : state)!].name}: {dollars(shared)}</span>}
         <span className="tm-pair"><span>Imports</span><span>{dollars(p.i)}</span></span>
         <span className="tm-pair"><span>Exports</span><span>{dollars(p.e)}</span></span>
       </div>
@@ -260,10 +284,34 @@ export default function TradeMap() {
   })();
 
   const rows = place === null ? [] : more.parts ? split(places[place], flow, Infinity) : parts;
+  const ways = place === null ? [] : partners(place, flow).filter(([, v]) => v >= 0.05).slice(0, 3);
+  const met = state === null ? [] : partners(state, flow).filter(([, v]) => v >= 0.05) as [number, number][];
+  const other = state === null ? 0 : states[state][flow] - met.reduce((s, [, v]) => s + v, 0);
+  const stateTrade = state !== null && (
+    <div className="tm-parts" data-side={frame.w > 0 && spot(site(state).at, view, frame)[0] > frame.w / 2 ? 'left' : 'right'}>
+      <p><strong>{direction} through {states[state].name}</strong> <button type="button" onClick={() => choose(null)}>Close</button></p>
+      <p className="num">{dollars(states[state][flow])}, {share(states[state][flow], total[flow])} of the total</p>
+      <ul>
+        {met.slice(0, more.parts ? undefined : PARTS).map(([i, v]) => (
+          <li key={i}>
+            <button type="button" onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHover(i); }} onPointerLeave={() => setHover(null)} onClick={() => { setHover(null); show(i); }}>
+              <i style={{ width: `${Math.max(3, (100 * v) / met[0][1])}%` }} />
+              <span>{places[i].name}</span><span className="num">{dollars(v)}</span>
+            </button>
+          </li>
+        ))}
+        {(more.parts || met.length <= PARTS) && other >= 0.05 && <li className="tm-rest"><span>All other places</span><span className="num">{dollars(other)}</span></li>}
+      </ul>
+      {met.length > PARTS && (
+        <button type="button" className="tm-more" onClick={() => setMore({ ...more, parts: !more.parts })}>{more.parts ? 'Show fewer' : `Show all ${met.length}`}</button>
+      )}
+    </div>
+  );
   const breakdown = place !== null && (
     <div className="tm-parts" data-side={spot(places[place].at, view, frame)[0] > frame.w / 2 ? 'left' : 'right'}>
-      <p><strong>{direction} {flow === 'i' ? 'from' : 'to'} {places[place].name}</strong> <button type="button" onClick={() => setPlace(null)}>Close</button></p>
+      <p><strong>{direction} {flow === 'i' ? 'from' : 'to'} {places[place].name}</strong> <button type="button" onClick={() => choose(null)}>Close</button></p>
       <p className="num">{dollars(places[place][flow])}, {share(places[place][flow], total[flow])} of the total</p>
+      {ways.length > 0 && <p className="num">Through {ways.map(([k, v]) => `${states[k].name} ${share(v, places[place][flow])}`).join(', ')}</p>}
       <ul onPointerLeave={(e) => { if (e.pointerType === 'mouse') setPart(null); }}>
         {rows.map((g, i) => (
           <li key={g.name}>
@@ -282,7 +330,7 @@ export default function TradeMap() {
     </div>
   );
 
-  const list = (kind: 'places' | 'goods', rows: { key: string; name: string; v: number; on: boolean; pick: () => void }[]) => {
+  const list = (kind: 'places' | 'states' | 'goods', rows: { key: string; name: string; v: number; on: boolean; pick: () => void }[]) => {
     const top = rows[0]?.v ?? 1;
     const shown = more[kind] ? rows : rows.slice(0, SHORT);
     const chosen = rows.find((r) => r.on);
@@ -311,7 +359,7 @@ export default function TradeMap() {
 
   return (
     <figure className="tm" data-figure="trade"
-      onKeyDown={(e) => { if (e.key === 'Escape') { setPlace(null); setGood(null); } }}>
+      onKeyDown={(e) => { if (e.key === 'Escape') { choose(null); setGood(null); } }}>
       <div className="tm-top">
         <p className="tm-title">{text.title}</p>
         <div role="group" aria-label="Direction" className="tm-flow">
@@ -328,15 +376,15 @@ export default function TradeMap() {
           onClick={(e) => {
             if (dragged.current) return;
             const p = under(e, (e.nativeEvent as globalThis.PointerEvent).pointerType === 'mouse' ? 7 : 16);
-            setPlace(p === place ? null : p);
+            choose(p === place || p === state ? null : p);
             setHover(null);
           }}>
           {/* The page arrives with a drawing of the widest view, which the canvas replaces. */}
           {!ready && (
             <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <path className="tm-land" d={geography.land.map(([, d]) => d).join('')} />
-              <g className="tm-routes">{strands.map((s) => [0, ...(s.wraps ? [-W] : [])].map((dx) => (
-                <path key={`${s.index}${dx}`} d={svgPath(placed(s, 1))} strokeWidth={s.width * 0.85} transform={dx ? `translate(${dx})` : undefined} />
+              <g className="tm-routes">{[...web.legs, ...web.lanes].map((s) => [0, ...(s.wraps ? [-W] : [])].map((dx) => (
+                <path key={`${s.head} ${s.index}${dx}`} d={svgPath(placed(s, 1), s.head)} strokeWidth={Math.max(0.25, s.width * 0.85)} transform={dx ? `translate(${dx})` : undefined} />
               )))}</g>
             </svg>
           )}
@@ -350,6 +398,7 @@ export default function TradeMap() {
           <button type="button" aria-label="Zoom in" disabled={view.k >= CLOSEST} onClick={() => zoomBy(2)}>+</button>
         </div>
         {breakdown}
+        {stateTrade}
       </div>
 
       <div className="tm-under">
@@ -365,11 +414,15 @@ export default function TradeMap() {
       <div className="tm-lists">
         <section aria-label="Places">
           <h3>{good === null ? 'Places' : `Places: ${good}`}</h3>
-          {list('places', ranked.map((i) => ({ key: places[i].name, name: places[i].name, v: value(places[i], flow, good), on: place === i, pick: () => (place === i ? setPlace(null) : show(i)) })))}
+          {list('places', ranked.map((i) => ({ key: places[i].name, name: places[i].name, v: value(places[i], flow, good), on: place === i, pick: () => (place === i ? choose(null) : show(i)) })))}
+        </section>
+        <section aria-label="States">
+          <h3>States</h3>
+          {list('states', stateList.map((k) => ({ key: k, name: states[k].name, v: states[k][flow], on: state === k, pick: () => (state === k ? choose(null) : show(k)) })))}
         </section>
         <section aria-label="Goods">
           <h3>Goods</h3>
-          {list('goods', goodsList.map((g) => ({ key: g.name, name: g.name, v: g.v, on: good === g.name, pick: () => setGood(good === g.name ? null : g.name) })))}
+          {list('goods', goodsList.map((g) => ({ key: g.name, name: g.name, v: g.v, on: good === g.name, pick: () => { setState(null); setGood(good === g.name ? null : g.name); } })))}
         </section>
       </div>
     </figure>

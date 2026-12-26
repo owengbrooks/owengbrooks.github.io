@@ -43,6 +43,7 @@
 .tm .tm-parts > p button { text-decoration: underline; text-underline-offset: 0.2em; }
 .tm .tm-parts li button { position: relative; display: flex; justify-content: space-between; gap: 1rem; width: 100%; padding: 0.15rem 0 0.4rem; text-align: left; color: var(--ink); }
 .tm .tm-parts li button[aria-pressed='true'] { font-weight: 600; }
+.tm-rest { display: flex; justify-content: space-between; gap: 1rem; padding: 0.15rem 0 0.4rem; color: var(--ink-2); }
 .tm-parts i { position: absolute; left: 0; bottom: 2px; height: 3px; background: var(--accent); }
 @container (min-width: 52rem) {
   .tm-parts { position: absolute; top: 0; width: 17rem; max-height: calc(42.8cqw - 3.25rem); overflow-y: auto; padding: 0.6rem 0.75rem; background: var(--paper); border: 1px solid var(--rule); }
@@ -59,7 +60,7 @@
 .tm-now { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); }
 .tm-now .num { color: var(--ink-2); margin-left: 0.5rem; }
 .tm .tm-now button, .tm .tm-more { min-height: 2.75rem; text-decoration: underline; text-underline-offset: 0.2em; }
-.tm-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 4rem; margin-top: 0.75rem; }
+.tm-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.5rem 3rem; margin-top: 0.75rem; }
 .tm-lists h3 { font: 600 var(--step--1) / 1.4 var(--sans); margin-bottom: 0.25rem; }
 .tm .tm-lists li button {
   display: flex; justify-content: space-between; gap: 1rem; width: 100%; min-height: 2.25rem; align-items: center; text-align: left; color: var(--ink);
