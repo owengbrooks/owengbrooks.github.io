@@ -61,9 +61,9 @@ export const pages = {
 
 export const home = {
   bio: [
-    'I am an economics undergraduate at the University of Oregon. My research is in international trade and economic history. I have a particular interest in global value chains, economic geography, and the political economy of trade policy. I am working towards attaining a PhD in economics.',
-    'My current research examines the heterogeneous tariff schedule of the McKinley Tariff and estimates its welfare effects using a multi-sector input-output model and new historical data. You can read the abstract [here](/research.html).',
-    'In summer 2027 I will join the Federal Reserve Bank of New York as a Summer Research Analyst in the Research Group (International Studies). Previously, I was an Economic Research Intern at the Oregon Legislative Revenue Office, where I built tax microsimulation software that estimates personal income tax liability across the fifty states.',
+    'I am an economics undergraduate at the University of Oregon, working on international trade and economic history. I am interested in pursuing a PhD in economics and working in policy.',
+    'My [current paper](/research.html) is about the McKinley Tariff of 1890, which raised duties on manufactured goods but let raw sugar in free. I digitized novel historical trade data to estimate what the Act did to welfare.',
+    'At the Oregon Legislative Revenue Office I built [a tool that estimates income tax in all fifty states](/tax-simulator.html). In summer 2027 I will join the Federal Reserve Bank of New York as a Summer Research Analyst.',
   ],
   experience: [
     { when: 'Summer 2027', org: 'Federal Reserve Bank of New York', role: 'Incoming Summer Research Analyst, Research Group (International Studies)' },
