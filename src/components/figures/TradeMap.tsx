@@ -105,17 +105,13 @@ export default function TradeMap() {
 
   useEffect(() => {
     const el = map.current!;
-    let first = true;
     const resize = new ResizeObserver(([e]) => {
       const f = { w: e.contentRect.width, h: e.contentRect.height };
       live.scene.frame = f;
       setFrame(f);
-      // Where the whole map does not fit, start on the Atlantic.
-      const start = first && f.w / f.h < (W / H) * 0.95;
-      look(hold(start ? { ...live.scene.view, x: W * 0.66 } : live.scene.view, f));
+      look(hold(live.scene.view, f));
       name();
       setReady(true);
-      first = false;
     });
     resize.observe(el);
     const sight = new IntersectionObserver(([e]) => {
@@ -337,7 +333,7 @@ export default function TradeMap() {
           }}>
           {/* The page arrives with a drawing of the widest view, which the canvas replaces. */}
           {!ready && (
-            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <path className="tm-land" d={geography.land.map(([, d]) => d).join('')} />
               <g className="tm-routes">{strands.map((s) => [0, ...(s.wraps ? [-W] : [])].map((dx) => (
                 <path key={`${s.index}${dx}`} d={svgPath(placed(s, 1))} strokeWidth={s.width * 0.85} transform={dx ? `translate(${dx})` : undefined} />

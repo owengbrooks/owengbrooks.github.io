@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Paper from '../components/Paper.astro';
 import CvSection from '../components/cv/CvSection.astro';
-import TariffSchedule from '../components/figures/TariffSchedule';
 import SugarPage from '../components/figures/SugarPage.astro';
 import TradeMap from '../components/figures/TradeMap';
 import Welfare from '../components/figures/Welfare';
@@ -51,9 +50,8 @@ const jsonLd = {
           <Paper paper={paper}>
             {paper.id === 'mckinley-tariff' && (
               <div class="figures">
-                <AggregateTariff client:visible />
-                <TariffSchedule client:visible />
                 <Welfare client:visible />
+                <AggregateTariff client:visible />
               </div>
             )}
           </Paper>

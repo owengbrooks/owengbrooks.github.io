@@ -85,8 +85,9 @@ export const research = {
       links: [{ label: 'Slides (PDF)', href: '/owenbrooks_mckinley_slides.pdf' }],
     },
   ],
+  // Also the Research Interests section of the CV page.
   interests:
-    'International trade, historical tariff policy, global value chains, political economy of trade protection, long-run consequences of industrial policy',
+    'International trade, economic history, trade and industrial policy, global value chains, political economy of trade protection, quantitative trade models (Eaton-Kortum, input-output), public finance',
 };
 
 // Figure titles and notes are taken from the December 2026 slides.
@@ -111,7 +112,7 @@ export const figures = {
   },
   welfare: {
     title: 'McKinley’s Effect on Welfare',
-    note: 'Change in U.S. welfare from the 1890 Act, in percent, from a 20-sector model with input-output links. Each value is a solution of the model. The trade elasticity measures how strongly imports respond to tariffs; 2.6 is the baseline. Other income is the trade balance, plus the revenue of 1890 when the change in revenue does not reach households.',
+    note: 'Change in U.S. welfare from the 1890 Act, in percent, from a 20-sector model with input-output links. Each value is a solution of the model. The trade elasticity measures how strongly imports respond to tariffs; 2.6 is the baseline. Tariff rates are those written in the 1883 and 1890 Acts, valued at 1889–90 prices; the line-by-line chart on the homepage uses duties actually collected, so its rates differ. Other income is the trade balance, plus the revenue of 1890 when the change in revenue does not reach households.',
   },
   trade: {
     title: 'U.S. Trade by Country, 1890',

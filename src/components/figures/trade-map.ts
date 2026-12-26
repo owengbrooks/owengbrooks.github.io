@@ -189,12 +189,13 @@ export interface Frame { w: number; h: number }
 /** The centre of the view on the map, and how far in it is. */
 export interface View { x: number; y: number; k: number }
 export const CLOSEST = 12;
-/** Pixels per map unit at the widest view, which fills the frame. */
-export const fit = (f: Frame) => Math.max(f.w / W, f.h / H);
+/** Pixels per map unit at the widest view, where the whole map fits the frame. */
+export const fit = (f: Frame) => Math.min(f.w / W, f.h / H);
 export function hold(v: View, f: Frame): View {
   const k = between(1, v.k, CLOSEST);
   const w = f.w / (fit(f) * k) / 2, h = f.h / (fit(f) * k) / 2;
-  return { k, x: between(w, v.x, W - w), y: between(h, v.y, H - h) };
+  // A side with room to spare is centred.
+  return { k, x: w > W / 2 ? W / 2 : between(w, v.x, W - w), y: h > H / 2 ? H / 2 : between(h, v.y, H - h) };
 }
 /** Zooms while keeping the map point under (px, py) where it is. */
 export function zoomAt(v: View, f: Frame, k: number, px: number, py: number): View {

@@ -1,3 +1,5 @@
+import { research } from './site';
+
 export interface CvEntry {
   title: string;
   org: string;
@@ -55,7 +57,7 @@ export const cv: CvSection[] = [
   },
   {
     title: 'Research Interests',
-    text: 'Quantitative international trade, global value chains, economic history, U.S. trade policy, Eaton-Kortum trade models, input-output linkages, public finance'
+    text: research.interests
   },
   {
     title: 'Publications: Working Papers',

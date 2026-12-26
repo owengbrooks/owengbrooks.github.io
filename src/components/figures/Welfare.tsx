@@ -72,14 +72,14 @@ export default function Welfare() {
           {cases.map((c) => <button key={c.key} type="button" aria-pressed={c.key === picked} onClick={() => setPicked(c.key)}>{c.label}</button>)}
         </div>
         <div role="group" aria-label="Tariff revenue">
-          <button type="button" aria-pressed={returned} onClick={() => setReturned(true)}>Revenue returned</button>
-          <button type="button" aria-pressed={!returned} onClick={() => setReturned(false)}>Not returned</button>
+          <button type="button" aria-pressed={returned} onClick={() => setReturned(true)}>Households get the revenue</button>
+          <button type="button" aria-pressed={!returned} onClick={() => setReturned(false)}>They don’t</button>
         </div>
       </div>
 
       <p className="wf-read num" aria-live="polite">
         {cases.find((c) => c.key === picked)!.subject} <strong>{total < 0 ? 'lowers' : 'raises'} welfare by {Math.abs(total).toFixed(2)}%</strong>{' '}
-        {returned ? 'when tariff revenue goes back to households.' : 'when the change in tariff revenue never reaches households.'}
+        {returned ? 'when households get the tariff revenue.' : 'when the change in tariff revenue never reaches households.'}
       </p>
 
       <dl className="wf-parts num">
@@ -92,7 +92,7 @@ export default function Welfare() {
                   style={{ left: `${((Math.min(row.value, 0) + REACH) / (2 * REACH)) * 100}%`, width: `${(Math.abs(row.value) / (2 * REACH)) * 100}%` }} />
               )}
             </dd>
-            <dd>{row.value === null ? 'Not returned' : percent(row.value)}</dd>
+            <dd>{row.value === null ? 'Not received' : percent(row.value)}</dd>
           </div>
         ))}
       </dl>

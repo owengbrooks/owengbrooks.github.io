@@ -7,10 +7,9 @@
 .tm .tm-flow button { min-height: 2.75rem; padding-top: 2px; border-bottom: 2px solid transparent; font: 500 var(--step-1) / 1 var(--display); }
 .tm .tm-flow button[aria-pressed='true'] { color: var(--ink); border-color: var(--ink); }
 
-/* On a narrow screen the frame shows part of the map and the rest is a drag away. */
 .tm-stage { position: relative; margin-top: 0.75rem; }
 .tm-map {
-  position: relative; overflow: hidden; width: 100%; aspect-ratio: 1000 / 428; min-height: 21rem;
+  position: relative; overflow: hidden; width: 100%; aspect-ratio: 1000 / 428; min-height: 15rem;
   font-size: 0.8125rem; line-height: 1rem; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
 }
 .tm-map[data-close] { touch-action: none; }
@@ -28,9 +27,15 @@
 .tm-tip strong { color: var(--ink); font-size: 0.9375rem; }
 .tm-pair { display: flex; justify-content: space-between; }
 
-.tm-zoom { position: absolute; right: 0; top: calc(max(21rem, 100cqw * 0.428) - 2.75rem); display: flex; background: var(--paper); }
+.tm-zoom { position: absolute; right: 0; top: calc(max(15rem, 100cqw * 0.428) - 2.75rem); display: flex; background: var(--paper); }
 .tm .tm-zoom button { min-width: 2.75rem; min-height: 2.75rem; padding-inline: 0.75rem; border: 1px solid var(--rule); margin-left: -1px; font-size: 1rem; }
 .tm .tm-zoom button:disabled { opacity: 0.4; cursor: default; }
+
+/* Narrow: the map runs to the edges of the screen, and the zoom buttons sit below it. */
+@container (max-width: 38rem) {
+  .tm-map { width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); }
+  .tm-zoom { position: static; justify-content: flex-end; }
+}
 
 .tm-parts { padding-block: 0.75rem; font-size: var(--step--1); line-height: 1.4; }
 .tm-parts > p { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
