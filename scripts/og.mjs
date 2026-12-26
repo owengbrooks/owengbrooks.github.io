@@ -19,7 +19,7 @@ const C = {
 };
 
 const NAME = 'Owen Brooks';
-const AFFILIATION = 'Economics · University of Oregon';
+const AFFILIATION = 'Economics, University of Oregon';
 
 const besleyPath = fileURLToPath(
   import.meta.resolve('@fontsource-variable/besley/files/besley-latin-wght-normal.woff2'),

@@ -75,7 +75,7 @@ export const renderCvMarkdown = (): string => {
     if (section.entries) {
       for (const entry of section.entries) {
         blocks.push(`### ${entry.title}`);
-        blocks.push(`${entry.org} · ${entry.when}`);
+        blocks.push([entry.org, entry.place, entry.when].filter(Boolean).join(', '));
         if (entry.bullets?.length) {
           blocks.push(entry.bullets.map((b) => `- ${absolutizeLinks(b)}`).join('\n'));
         }

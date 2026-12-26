@@ -43,7 +43,7 @@ const start = dated.findLast((r) => r[3] === 5)!;
       <p class="rec-name">{start[1]}</p>
       <p class="rec-artist">{start[0]}</p>
       <p class="rec-facts num">
-        <button type="button" data-view="year" aria-label={`${start[2]}, group by year`}>{start[2]}</button> · <span>{stars(Number(start[3]))}</span> · <button type="button" data-view="genre" aria-label={`${start[4]}, group by genre`}>{start[4]}</button>
+        <button type="button" data-view="year" aria-label={`${start[2]}, group by year`}>{start[2]}</button> <span>{stars(Number(start[3]))}</span> <button type="button" data-view="genre" aria-label={`${start[4]}, group by genre`}>{start[4]}</button>
       </p>
     </div>
     <div class="rec-legend num">
@@ -90,7 +90,7 @@ const start = dated.findLast((r) => r[3] === 5)!;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere;
   }
   .rec-artist { -webkit-line-clamp: 1; line-clamp: 1; }
-  .rec-facts { color: var(--ink-2); font-size: var(--step--1); }
+  .rec-facts { display: flex; gap: 1rem; align-items: baseline; color: var(--ink-2); font-size: var(--step--1); }
 
   .rec-legend { width: 100%; max-width: 15rem; font-size: var(--step--1); }
   .rec-row { display: grid; grid-template-columns: 1fr 4rem; width: 100%; text-align: right; color: var(--ink-2); }

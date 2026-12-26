@@ -5,7 +5,7 @@
 export const site = {
   url: 'https://owengbrooks.github.io',
   name: 'Owen Brooks',
-  affiliation: 'Economics · University of Oregon',
+  affiliation: 'Economics, University of Oregon',
   email: 'obrooks@uoregon.edu',
   emailDisplay: 'obrooks [at] uoregon.edu',
   address: ['Department of Economics', '1285 University of Oregon', 'Eugene, OR 97403'],
@@ -78,7 +78,7 @@ export const research = {
     {
       id: 'mckinley-tariff',
       title: 'The McKinley Tariff of 1890: Revenue and Protection',
-      status: 'In progress · 2026',
+      status: 'In progress, 2026',
       abstract:
         'The McKinley Tariff, a canonical protectionist episode in U.S. economic history, raised duties on manufactured goods yet removed the duty on raw sugar, one of the largest sources of customs revenue. The average tariff rate masks heterogeneity: on all imports it fell by 7.9 percentage points while on dutiable imports it rose by 4.4. To capture this heterogeneity, I digitize tariff-line-level U.S. trade data and tariff rates for 1889-90 and use them to calibrate a multi-sector model with input-output links in which tariff revenue is rebated to households. The Act lowered welfare by between 0.24 and 0.62 percent across conventional trade elasticities. The Act’s sugar clause raised real wages, but the lost tariff revenue offset all gains.',
       availability: 'Draft available on request.',
@@ -86,7 +86,7 @@ export const research = {
     },
   ],
   interests:
-    'International trade · historical tariff policy · global value chains · political economy of trade protection · long-run consequences of industrial policy',
+    'International trade, historical tariff policy, global value chains, political economy of trade protection, long-run consequences of industrial policy',
 };
 
 // Figure titles and notes are taken from the December 2026 slides.

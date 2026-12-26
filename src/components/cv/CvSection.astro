@@ -25,32 +25,23 @@ const parseLabeled = (item: string) => {
 
     {section.entries && (
       <div class="cv-entries">
-        {section.entries.map((entry) => {
-          const orgParts = entry.org.split(' · ');
-          return (
-            <article class="cv-entry">
-              <div class="cv-entry-head">
-                <h3>{entry.title}</h3>
-                <p class="cv-when num">{entry.when}</p>
-                <p class="cv-org">
-                  {orgParts.map((part, i) => (
-                    <>
-                      {i > 0 && <span class="cv-dot" aria-hidden="true"> · </span>}
-                      <span>{part}</span>
-                    </>
-                  ))}
-                </p>
-              </div>
-              {entry.bullets && (
-                <ul class="cv-bullets">
-                  {entry.bullets.map((bullet) => (
-                    <li set:html={inline(bullet)} />
-                  ))}
-                </ul>
-              )}
-            </article>
-          );
-        })}
+        {section.entries.map((entry) => (
+          <article class="cv-entry">
+            <div class="cv-entry-head">
+              <h3>{entry.title}</h3>
+              <p class="cv-when num">{entry.when}</p>
+              <p class="cv-org">{entry.org}</p>
+              {entry.place && <p class="cv-place">{entry.place}</p>}
+            </div>
+            {entry.bullets && (
+              <ul class="cv-bullets">
+                {entry.bullets.map((bullet) => (
+                  <li set:html={inline(bullet)} />
+                ))}
+              </ul>
+            )}
+          </article>
+        ))}
       </div>
     )}
 
@@ -115,8 +106,18 @@ const parseLabeled = (item: string) => {
   }
 
   .cv-org {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 2;
+  }
+
+  .cv-place {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+  }
+
+  .cv-org,
+  .cv-place {
     color: var(--ink-2);
     font-size: 0.9375rem;
     line-height: 1.45;
@@ -171,10 +172,16 @@ const parseLabeled = (item: string) => {
 
     .cv-when {
       grid-column: 1;
-      grid-row: 3;
+      grid-row: 4;
       justify-self: start;
       text-align: left;
       white-space: normal;
+    }
+
+    .cv-place {
+      grid-column: 1;
+      grid-row: 3;
+      text-align: left;
     }
 
     .cv-item-labeled {
