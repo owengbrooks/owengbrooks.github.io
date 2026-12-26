@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { figures } from '../../data/site';
 import {
-  CLOSEST, NEAR, DRAWN, H, PARTS, W, between, find, fit, geography, goods, hold, key, label, paint, placed, places, sail, split, spot, svgPath, thinning, tint, value, weave, zoomAt,
-  partners, ports, states, type Flow, type Frame, type Geography, type Point, type Scene, type Target, type View,
+  CLOSEST, DRAWN, H, KEY, NEAR, OTHER, PARTS, W, between, find, fit, geography, goods, hold, label, lanes, paint, places, sail, split, spot, thinning, value, weave, width, zoomAt,
+  districts, partners, ports, states, type Flow, type Frame, type Geography, type Point, type Scene, type Target, type View,
 } from './trade-map';
 import './TradeMap.css';
 
@@ -41,7 +41,6 @@ export default function TradeMap() {
   // The view the controls and the key describe. While the map moves, only the canvas follows.
   const [view, setView] = useState<View>({ x: W / 2, y: H / 2, k: 1 });
   const [fine, setFine] = useState<Geography | null>(null);
-  const [part, setPart] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const map = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -55,26 +54,22 @@ export default function TradeMap() {
     .sort((a, b) => value(places[b], flow, good) - value(places[a], flow, good)), [flow, good]);
   // Ports join the names once the map is close enough to show them.
   const ranks = useMemo(() => {
-    const landed = new Map(web.legs.map((s) => [s.index + places.length, 0]));
-    for (const s of web.legs) landed.set(s.index + places.length, landed.get(s.index + places.length)! + s.width);
-    const lanes = new Map(web.lanes.map((s) => [s.index, s.width]));
-    return [...lanes, ...landed].sort((a, b) => b[1] - a[1]).map(([i]) => i);
-  }, [web]);
+    const landed = new Map<number, number>(ports.map((_, i) => [i + places.length, 0]));
+    if (good === null) places.forEach((_, i) => { for (const [port, v] of districts(i, flow)) landed.set(port + places.length, landed.get(port + places.length)! + v); });
+    return [...ranked.map((i): [number, number] => [i, value(places[i], flow, good)]), ...landed].filter(([, v]) => v >= 0.05).sort((a, b) => b[1] - a[1]).map(([i]) => i);
+  }, [ranked]);
   const stateList = useMemo(() => Object.keys(states).filter((k) => states[k][flow] >= 0.05).sort((a, b) => states[b][flow] - states[a][flow]), [flow]);
   const goodsList = useMemo(() => goods[flow]
     .map((g) => ({ name: g, v: places.reduce((s, p) => s + value(p, flow, g), 0) }))
     .filter((g) => g.v >= 0.05).sort((a, b) => b.v - a.v), [flow]);
-  // The chosen route's goods, and the one picked out.
   const parts = useMemo(() => (place === null ? [] : split(places[place], flow)), [place, flow]);
-  const picked = part ?? (place !== null && good !== null && value(places[place], flow, good) >= 0.05 ? good : null);
-  const strong = picked === null || parts.some((g) => g.name === picked) ? picked : 'All other goods';
 
   /** What the canvas draws from. Moving the map changes this and repaints, without rendering the component. */
   const live = useRef({
-    scene: { view, frame, flow, good, web, hover, place, state, parts, strong, labels: [], spread: 0, clock: 0, colors: null } as unknown as Scene,
+    scene: { view, frame, flow, good, web, hover, place, state, labels: [], clock: 0, colors: null } as unknown as Scene,
     fine, ranked, ranks, start: 0, seen: false, inSight: false, request: 0, settle: 0, named: null as View | null,
   }).current;
-  Object.assign(live.scene, { frame, flow, good, web, hover, place, state, parts, strong });
+  Object.assign(live.scene, { frame, flow, good, web, hover, place, state });
   Object.assign(live, { fine, ranked, ranks });
 
   const name = () => {
@@ -175,18 +170,14 @@ export default function TradeMap() {
   }, [close]);
 
   useEffect(() => {
-    setPart(null);
-    live.scene.spread = 0;
     const c = ships.current!.getContext('2d')!;
-    if (place === null) { c.clearRect(0, 0, c.canvas.width, c.canvas.height); return; }
-    const still = ease(500, (t) => { live.scene.spread = t; redraw(); });
-    if (calm()) return still;
+    if ((place === null && state === null) || calm()) return;
     let id = requestAnimationFrame(function tick(ms) {
       if (live.inSight) sail(c, live.scene, ms);
       id = requestAnimationFrame(tick);
     });
-    return () => { still(); cancelAnimationFrame(id); };
-  }, [place, flow]);
+    return () => { cancelAnimationFrame(id); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, c.canvas.width, c.canvas.height); };
+  }, [place, state, flow]);
 
   /** Zooms smoothly on the middle of the frame. */
   const zoomBy = (by: number) => {
@@ -256,7 +247,6 @@ export default function TradeMap() {
   };
 
   const direction = flow === 'i' ? 'Imports' : 'Exports';
-  const scaleKey = key(flow, good);
   const change = (next: Flow) => {
     setFlow(next);
     setHover(null);
@@ -312,17 +302,15 @@ export default function TradeMap() {
       <p><strong>{direction} {flow === 'i' ? 'from' : 'to'} {places[place].name}</strong> <button type="button" onClick={() => choose(null)}>Close</button></p>
       <p className="num">{dollars(places[place][flow])}, {share(places[place][flow], total[flow])} of the total</p>
       {ways.length > 0 && <p className="num">Through {ways.map(([k, v]) => `${states[k].name} ${share(v, places[place][flow])}`).join(', ')}</p>}
-      <ul onPointerLeave={(e) => { if (e.pointerType === 'mouse') setPart(null); }}>
-        {rows.map((g, i) => (
+      <ul>
+        {rows.map((g) => (g.name === OTHER ? <li key={g.name} className="tm-rest"><span>{g.name}</span><span className="num">{dollars(g.v)}</span></li> : (
           <li key={g.name}>
-            <button type="button" aria-pressed={picked === g.name} style={{ opacity: picked === null || picked === g.name ? 1 : 0.55 }}
-              onPointerEnter={(e) => { if (e.pointerType === 'mouse') setPart(g.name); }}
-              onClick={(e) => { if ((e.nativeEvent as globalThis.PointerEvent).pointerType !== 'mouse') setPart(part === g.name ? null : g.name); }}>
-              <i style={{ width: `${Math.max(3, (100 * g.v) / rows.reduce((m, q) => Math.max(m, q.v), 0))}%`, opacity: tint(Math.min(i, parts.length - 1), parts.length) }} />
+            <button type="button" aria-pressed={good === g.name} onClick={() => setGood(good === g.name ? null : g.name)}>
+              <i style={{ width: `${Math.max(3, (100 * g.v) / rows[0].v)}%` }} />
               <span>{g.name}</span><span className="num">{dollars(g.v)}</span>
             </button>
           </li>
-        ))}
+        )))}
       </ul>
       {(more.parts || parts.length > PARTS) && (
         <button type="button" className="tm-more" onClick={() => setMore({ ...more, parts: !more.parts })}>{more.parts ? 'Show fewer' : 'Show all'}</button>
@@ -383,9 +371,7 @@ export default function TradeMap() {
           {!ready && (
             <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <path className="tm-land" d={geography.land.map(([, d]) => d).join('')} />
-              <g className="tm-routes">{[...web.legs, ...web.lanes].map((s) => [0, ...(s.wraps ? [-W] : [])].map((dx) => (
-                <path key={`${s.head} ${s.index}${dx}`} d={svgPath(placed(s, 1), s.head)} strokeWidth={Math.max(0.25, s.width * 0.85)} transform={dx ? `translate(${dx})` : undefined} />
-              )))}</g>
+              <g className="tm-routes">{web.map(([n, v]) => <path key={n} d={lanes[n][1]} strokeWidth={Math.max(0.5, width(v))} />)}</g>
             </svg>
           )}
           <canvas ref={canvas} role="img" data-on={hover !== null ? '' : undefined} aria-label={`${text.title}. ${direction}${good === null ? '' : `, ${good}`}: ${dollars(amount)}.`} />
@@ -403,8 +389,9 @@ export default function TradeMap() {
 
       <div className="tm-under">
         <figcaption>{text.note}</figcaption>
-        <p className="tm-key num"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
-          <line x1="0" x2="44" y1="22" y2="22" strokeWidth={scaleKey.width * thinning(view.k) * fit(frame) * view.k} /></svg>{`$${scaleKey.amount}M`}</p>
+        <p className="tm-key num">
+          {KEY.map((v) => <span key={v}><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><line x2="28" y1="12" y2="12" strokeWidth={Math.max(0.6, width(v) * thinning(view.k) * fit(frame) * view.k)} /></svg>{`$${v}M`}</span>)}
+        </p>
       </div>
 
       <div className="tm-now">
