@@ -1,0 +1,58 @@
+.wf { container-type: inline-size; min-width: 0; }
+.wf-title { font: 500 var(--step-1) / 1.3 var(--display); }
+
+.wf-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; font-size: var(--step--1); }
+.wf-controls > div { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.wf button {
+  min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; cursor: pointer;
+  text-decoration: underline 2px transparent; text-underline-offset: 0.45em;
+}
+.wf button:hover, .wf button[aria-pressed='true'] { color: var(--ink); }
+.wf button[aria-pressed='true'] { text-decoration-color: var(--accent); }
+
+/* The sentence changes length; what follows must not move. */
+.wf-read { min-height: 3em; margin-top: 0.75rem; font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); }
+.wf-read strong { color: var(--ink); }
+
+.wf-parts { margin-top: 1.25rem; font-size: var(--step--1); }
+.wf-parts > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 6rem; align-items: center; min-height: 2.1rem; border-top: 1px solid var(--rule); }
+.wf-parts dt { color: var(--ink-2); }
+.wf-parts dd:last-child { text-align: right; }
+.wf-parts [data-total] { border-color: var(--ink-2); }
+.wf-parts [data-total] > * { color: var(--ink); font-weight: 600; }
+.wf-bar { position: relative; align-self: stretch; }
+.wf-bar::before { content: ''; position: absolute; inset: 0 auto 0 50%; width: 1px; background: var(--same); }
+.wf-bar i { position: absolute; top: 0.6rem; bottom: 0.6rem; background: var(--accent); transition: left 200ms, width 200ms; }
+.wf-bar i[data-loss] { background: var(--raised); }
+
+.wf-axis { margin-top: 2rem; font-size: 0.8125rem; color: var(--ink-2); }
+.wf-axis strong { color: var(--ink); }
+.wf-frame { padding: 1.6rem 6.25rem 2.25rem 2.6rem; font-size: 0.8125rem; line-height: 1.3; color: var(--ink-2); }
+.wf-plot { position: relative; height: clamp(13rem, 36cqw, 19rem); touch-action: pan-y; cursor: ew-resize; }
+.wf svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.wf svg * { vector-effect: non-scaling-stroke; }
+.wf path { fill: none; stroke: var(--same); stroke-width: 1.5; stroke-linejoin: round; }
+.wf .wf-on { stroke: var(--ink); stroke-width: 2.5; }
+.wf-grid { stroke: var(--rule); }
+.wf-zero { stroke: var(--ink-2); }
+
+.wf-plot span { position: absolute; white-space: nowrap; pointer-events: none; }
+.wf-y { right: calc(100% + 0.5rem); transform: translateY(-50%); }
+.wf-x { top: calc(100% + 0.4rem); transform: translateX(-50%); }
+.wf-name { left: calc(100% + 0.6rem); transform: translateY(-50%); }
+.wf-name[data-on] { color: var(--ink); font-weight: 600; }
+.wf-hair { top: 0; bottom: 0; width: 1px; background: var(--ink-2); }
+.wf-base { bottom: calc(100% + 0.2rem); transform: translateX(-50%); }
+.wf-dot { width: 13px; height: 13px; margin: -6.5px; border: 2px solid var(--paper); border-radius: 50%; background: var(--ink); }
+
+.wf figcaption { font-size: var(--step--1); line-height: 1.5; color: var(--ink-2); max-width: 60ch; }
+
+@container (max-width: 38rem) {
+  .wf-read { min-height: 4.5em; }
+  .wf-parts > div { grid-template-columns: 8rem minmax(0, 1fr) 5.75rem; }
+  .wf-frame { padding-right: 5.25rem; font-size: 0.75rem; }
+  .wf-name { left: calc(100% + 0.4rem); }
+}
+@container (max-width: 19rem) {
+  .wf-read { min-height: 6em; }
+}

@@ -5,6 +5,7 @@ import CvSection from '../components/cv/CvSection.astro';
 import TariffSchedule from '../components/figures/TariffSchedule';
 import SugarPage from '../components/figures/SugarPage.astro';
 import TradeMap from '../components/figures/TradeMap';
+import Welfare from '../components/figures/Welfare';
 import AggregateTariff from '../components/figures/AggregateTariff';
 import { presentations } from '../data/cv';
 import { pages, research, site } from '../data/site';
@@ -52,6 +53,7 @@ const jsonLd = {
               <div class="figures">
                 <AggregateTariff client:visible />
                 <TariffSchedule client:visible />
+                <Welfare client:visible />
               </div>
             )}
           </Paper>

@@ -109,6 +109,10 @@ export const figures = {
     title: 'The Aggregate Tariff Hides McKinley',
     note: 'Fiscal years ending June 30. Points: FY1890 and FY1892. Source: Historical Statistics of the United States (1975), series U 207-212.',
   },
+  welfare: {
+    title: 'McKinley’s Effect on Welfare',
+    note: 'Change in U.S. welfare from the 1890 Act, in percent, from a 20-sector model with input-output links. Each value is a solution of the model. The trade elasticity measures how strongly imports respond to tariffs; 2.6 is the baseline. Other income is the trade balance, plus the revenue of 1890 when the change in revenue does not reach households.',
+  },
   trade: {
     title: 'U.S. Trade by Country, 1890',
     note: 'Fiscal year ending June 30, 1890. The width of each route is proportional to value. Routes are schematic. Exports are domestic merchandise. Source: Foreign Commerce and Navigation of the United States, 1890. Borders of 1890: CShapes 2.0. The totals include about $3 million of imports and $2 million of exports recorded only as “all other” places, which are not on the map.',
