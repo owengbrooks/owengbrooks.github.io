@@ -33,6 +33,8 @@ export const renderHomeMarkdown = (): string => {
     ...home.bio.map(absolutizeLinks),
     '## Experience',
     experience,
+    '## Outside Economics',
+    ...home.outside,
     '## Contact',
     site.emailDisplay,
     address,

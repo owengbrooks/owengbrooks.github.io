@@ -65,6 +65,13 @@ const personJsonLd = {
     </section>
 
     <section class="section">
+      <h2>Outside Economics</h2>
+      <div class="outside">
+        {home.outside.map((p) => <p set:html={inline(p)} />)}
+      </div>
+    </section>
+
+    <section class="section">
       <h2>Contact</h2>
       <div class="contact">
         <p>{site.emailDisplay}</p>
@@ -184,6 +191,15 @@ const personJsonLd = {
     .experience li {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  .outside {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .outside p {
+    max-width: 60ch;
   }
 
   .contact {
