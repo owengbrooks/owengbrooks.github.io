@@ -72,7 +72,7 @@ export const home = {
     { when: 'Jun – Sep 2025', org: 'Center for Undergraduate Research and Engagement, University of Oregon', role: 'CURE Fellow. Competitive grant for independent economics research, supervised by Prof. Woan Foong Wong' },
   ],
   outside: [
-    'I like reading old books in the languages they were written in, so I built [Rhapsodos](https://rhapsodos.org/), a library and reader for them. It has more than 19,000 works in 50 languages, and in most of them you can press a word to see what it means.',
+    'I like reading old books in the languages they were written in, so I built [Rhapsodos](https://rhapsodos.org/), a library and reader for them. It has more than 19,000 works in 50 languages, and in most of them you can press a word to see what it means. It is still a work in progress.',
     'A Greek or Latin word can have many senses, so I am training a model to pick the one that fits the line. On Greek from books held out of training, by authors it had seen, its first pick is right 66% of the time and the right sense is in its top three 91% of the time.',
   ],
 };
