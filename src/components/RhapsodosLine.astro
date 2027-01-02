@@ -1,0 +1,84 @@
+---
+import '@fontsource/gentium-book-plus/greek-400.css';
+import '@fontsource/gentium-book-plus/greek-ext-400.css';
+import { home } from '../data/site';
+
+const { words, first, translation, source, href, link, label } = home.line;
+---
+<figure class="rl">
+  <p class="rl-line" lang="grc" role="group" aria-label={label}>
+    {words.map((w, i) => (
+      <Fragment><button type="button" aria-pressed={i === first ? 'true' : 'false'}>{w.word}</button>{' '}</Fragment>
+    ))}
+  </p>
+  <p class="rl-english">
+    {translation.map((t) => (
+      t.of ? <span data-of={t.of.join(' ')} class:list={{ on: t.of.includes(first) }}>{t.text}</span> : t.text
+    ))}
+  </p>
+  <div class="rl-details" aria-live="polite">
+    {words.map((w, i) => (
+      <div class:list={['rl-detail', { on: i === first }]}>
+        <p class="rl-meaning">{w.meaning}</p>
+        <p class="rl-grammar">{w.grammar}</p>
+        {w.senses && (
+          <ol>
+            {w.senses.map((s) => (
+              <li class:list={{ pick: s.note }}>
+                {s.text}
+                {s.note && <span>{s.note}</span>}
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+    ))}
+  </div>
+  <figcaption>{source} <a href={href}>{link}</a></figcaption>
+</figure>
+
+<script>
+  for (const figure of document.querySelectorAll('.rl')) {
+    const buttons = figure.querySelectorAll('button');
+    const details = figure.querySelectorAll('.rl-detail');
+    const phrases = figure.querySelectorAll<HTMLElement>('[data-of]');
+    buttons.forEach((button, i) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+        details.forEach((d, j) => d.classList.toggle('on', i === j));
+        phrases.forEach((p) => p.classList.toggle('on', p.dataset.of!.split(' ').includes(String(i))));
+      });
+    });
+  }
+</script>
+
+<style>
+  .rl { margin: 0.75rem 0; padding: clamp(1.25rem, 0.5rem + 2.5vw, 2.25rem); background: var(--wash); display: grid; gap: 1rem; }
+
+  .rl-line { display: flex; flex-wrap: wrap; column-gap: 0.25rem; margin-inline: -0.3rem; font: 400 clamp(1.75rem, 1.2rem + 1.8vw, 2.4rem) / 1.2 'Gentium Book Plus', Georgia, serif; }
+  button {
+    min-width: 2.75rem; min-height: 2.75rem; padding: 0.1rem 0.3rem; border: 0; border-bottom: 2px solid transparent;
+    background: none; font: inherit; color: inherit; cursor: pointer;
+  }
+  button:hover { color: var(--accent); border-color: var(--rule); }
+  button[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); }
+
+  .rl-english { color: var(--ink-2); }
+  .rl-english span { border-bottom: 2px solid transparent; }
+  .rl-english span.on { color: var(--ink); border-color: var(--accent); }
+
+  /* Every detail shares one cell, so the panel keeps its height as words are pressed. */
+  .rl-details { display: grid; border-top: 1px solid var(--rule); padding-top: 1rem; }
+  .rl-detail { grid-area: 1 / 1; visibility: hidden; align-content: start; }
+  .rl-detail.on { visibility: visible; }
+  .rl-meaning { font: 500 var(--step-2) / 1.25 var(--display); }
+  .rl-grammar { color: var(--ink-2); font-size: var(--step--1); }
+
+  ol { margin: 1rem 0 0; padding: 0; list-style: none; counter-reset: sense; font-size: var(--step--1); }
+  li { counter-increment: sense; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); padding-block: 0.4rem; border-top: 1px solid var(--rule); color: var(--ink-2); }
+  li::before { content: counter(sense); font-variant-numeric: tabular-nums; }
+  li.pick { color: var(--ink); font-weight: 600; }
+  li span { grid-column: 2; color: var(--accent); font-weight: 400; }
+
+  figcaption { color: var(--ink-2); font-size: var(--step--1); }
+</style>

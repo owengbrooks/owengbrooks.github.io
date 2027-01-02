@@ -71,6 +71,52 @@ export const home = {
     { when: 'Aug – Oct 2026', org: 'Oregon Legislative Revenue Office', role: 'Economic Research Intern' },
     { when: 'Jun – Sep 2025', org: 'Center for Undergraduate Research and Engagement, University of Oregon', role: 'CURE Fellow. Competitive grant for independent economics research, supervised by Prof. Woan Foong Wong' },
   ],
+  // The try-it line under the first paragraph. Meanings, grammar, senses and the model's
+  // pick are what Rhapsodos shows for Odyssey 1.1, shortened. Senses are from Liddell, Scott and Jones.
+  line: {
+    label: 'Homer, Odyssey 1.1. Press a word for its meaning.',
+    first: 4,
+    words: [
+      { word: 'ἄνδρα', meaning: 'a man', grammar: 'noun, accusative: what the Muse is to tell of' },
+      { word: 'μοι', meaning: 'to me', grammar: 'pronoun, dative: who is to be told' },
+      { word: 'ἔννεπε', meaning: 'tell', grammar: 'verb, present imperative: a command' },
+      { word: 'μοῦσα', meaning: 'Muse', grammar: 'noun, vocative: the one spoken to' },
+      {
+        word: 'πολύτροπον',
+        meaning: 'much-turned',
+        grammar: 'adjective, accusative: describes ἄνδρα',
+        senses: [
+          { text: 'much-turned: much-travelled, much-wandering', note: 'My model’s pick, 85% sure. Not checked by a person.' },
+          { text: 'turning many ways: versatile, wily' },
+          { text: 'fickle' },
+          { text: 'changeful, complicated (of diseases)' },
+          { text: 'various, manifold' },
+        ],
+      },
+      { word: 'ὃς', meaning: 'who', grammar: 'pronoun, nominative: the man' },
+      { word: 'μάλα', meaning: 'very', grammar: 'adverb: strengthens πολλὰ' },
+      { word: 'πολλὰ', meaning: 'much', grammar: 'adverb: goes with πλάγχθη, “wandered”, in the next line' },
+    ],
+    // Samuel Butler, 1900. A number marks the Greek word (counting from 0) that a phrase answers to.
+    translation: [
+      { text: 'Tell', of: [2] },
+      { text: ' ' },
+      { text: 'me', of: [1] },
+      { text: ', ' },
+      { text: 'O Muse', of: [3] },
+      { text: ', of that ' },
+      { text: 'ingenious', of: [4] },
+      { text: ' ' },
+      { text: 'hero', of: [0] },
+      { text: ' ' },
+      { text: 'who', of: [5] },
+      { text: ' travelled ' },
+      { text: 'far and wide', of: [6, 7] },
+    ],
+    source: 'Odyssey 1.1, translated by Samuel Butler.',
+    link: 'Keep reading on Rhapsodos',
+    href: 'https://rhapsodos.org/read/homer-odyssey/1',
+  },
   outside: [
     'I like reading old books in the languages they were written in, so I built [Rhapsodos](https://rhapsodos.org/), a library and reader for them. It has more than 19,000 works in 50 languages, and in most of them you can press a word to see what it means. It is still a work in progress.',
     'A Greek or Latin word can have many senses, so I am training a model to pick the one that fits the line. On Greek from books held out of training, by authors it had seen, its first pick is right 66% of the time and the right sense is in its top three 91% of the time.',

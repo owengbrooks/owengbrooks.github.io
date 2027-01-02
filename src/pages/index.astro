@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import RhapsodosLine from '../components/RhapsodosLine.astro';
 import TariffSchedule from '../components/figures/TariffSchedule';
 import { home, pages, personDescription, site } from '../data/site';
 import { inline } from '../lib/inline';
@@ -67,7 +68,12 @@ const personJsonLd = {
     <section class="section">
       <h2>Outside Economics</h2>
       <div class="outside">
-        {home.outside.map((p) => <p set:html={inline(p)} />)}
+        {home.outside.map((p, i) => (
+          <Fragment>
+            <p set:html={inline(p)} />
+            {i === 0 && <RhapsodosLine />}
+          </Fragment>
+        ))}
       </div>
     </section>
 
